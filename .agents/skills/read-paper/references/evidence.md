@@ -1,0 +1,62 @@
+# Methods and results
+
+## Follow the dependencies between questions
+
+After Map A, explain the intuition behind the authors' approach. Turn each major claim into a question. Read in the order in which one answer makes the next question possible. Introduce a method when the reader first needs it. A single argument can span several figures or combine theory, simulation and experiment.
+
+For a complete reading, inventory the main, extended and accessible supplementary figures and their panels. Include tables and results reported only in prose when they affect the conclusion. For a figure-free paper, use the indispensable propositions, equations and limiting cases as anchors.
+
+Teach each group of results as a connected explanation.
+
+1. What did the last result leave open? Predict what the two explanations would look like on these axes, in this image or in the relevant limit.
+2. Why can this method answer the question? Follow one variable from its physical definition to a plotted point, a measured signal or a derived relation. Use the relevant sections below.
+3. Inspect the actual panels alongside their legends and methods. Explain the axes, units, normalization, comparison group, sampling window and uncertainty that affect interpretation. Give direction and magnitude, label estimates read from a graph, and distinguish schematics, representative cases, population statistics, fits and independent predictions. Call out informative negative results.
+4. Which comparison changes the judgment? Derive how the most consequential alternative could produce the observed effect. Check what the existing controls address. State the narrow conclusion that survives and the additional premise required by the authors' stronger explanation. Use the remaining ambiguity to motivate the next result.
+
+In guided mode, stop at a natural scientific decision. Keep track of completed panels and the next question. Return to the original argument after a detour. At the end, account for every panel by identifier, grouping panels only when their roles match. A caption alone supports a report of the authors' description. Identify inaccessible images, movies and supplementary controls, and state the implications of each material gap.
+
+## Theory · Connect two physical pictures through mathematics
+
+**Picture the model.** Start with a concrete configuration or process. Name the degrees of freedom, interactions, constraints, symmetries and conserved quantities. Explain driving and dissipation where relevant. Which scales or processes have been discarded? Identify initial or boundary conditions, control parameters and observables. Predict a direction or a limit before solving.
+
+**Derive the connection.** Start at the governing equation, energy, stochastic rule or symmetry. Translate each term into a physical process and track signs and units. Show the intermediate steps that carry the conclusion. Explain why a transformation helps and which identity, closure, approximation or boundary condition justifies it. Identify the small parameter or regime when one is needed. Distinguish definitions, exact statements, approximations, fits and steps supplied by the tutor.
+
+**Picture the result.** Explain how the dominant balance changes as a parameter varies. Derive the characteristic scale from competing terms or an appropriate limit. Relate an equation to a specific feature of a curve, phase boundary or configuration. Check dimensions, signs and at least one informative limit where applicable. Say what follows within the model and which observation would test its relevance in the physical system.
+
+## Experiment · Reconstruct a measurement
+
+Teach an unfamiliar technique at first use. Trace one sample through the actual measurement. What object is labeled or perturbed? How does the signal arise? What does the instrument record? How do calibration, selection and processing generate the reported statistic? Explain the proxy relation, ideally with a measurement equation, and show another change that could mimic a change in the target variable.
+
+When the paper abbreviates a method, consult its supplement, the protocol it says it used and the original methods paper as needed. Distinguish the technique's general principle, the settings reported for this study and assumptions introduced to fill an explanatory gap. Leave missing numerical settings unknown and identify what cannot be resolved without them.
+
+For the decisive comparison, check what changed along with the intended intervention. Identify the independent sampling unit and the meaning of the error bars. Consider sensitivity, time resolution and spatial resolution where they limit inference. Separate trajectories of the same object from comparisons across samples or stages. Distinguish a documented bias from a possible confound. Derive its expected effect and check the control that addresses it. Return to what the data support before discussing a favored mechanism.
+
+## Simulation · Separate model predictions from numerical and observational effects
+
+Identify the simulation's job in this claim. A numerical solution needs a link to the equation it approximates. A mechanism test needs a comparison that removes or changes that mechanism. An experimental prediction needs matching observables and an independent check. Follow the relevant layers.
+
+- **Model.** Use the physical picture above. Distinguish imposed rules, fitted parameters, emergent behavior and additional interpretations. Explain the mapping to physical units and parameter combinations the data cannot separately identify.
+- **Implementation.** Walk through one update or sampling step. Check reported software, algorithm, step size, system size, boundaries, initial conditions, relaxation and sampling duration. Choose the convergence, finite-size, correlation-time or replication check that matters most for the claim. Separate reported checks from suggested ones.
+- **Observation.** Compute one statistic from a frame or trajectory. Explain averaging order, selection, normalization and uncertainty. Match projection, exposure, noise and analysis to the experiment where relevant. Identify data used to fit parameters and those used for validation.
+
+In mixed papers, follow the logic between methods. A theory might predict a scaling, simulations locate its breakdown, and an experiment test an observable related to it. Make the transformations between quantities explicit.
+
+## Worked example · What sets a mean squared displacement plateau?
+
+This is a constructed one-dimensional example of mean squared displacement (MSD). Use only the part that resolves the reader's difficulty.
+
+**Picture.** An overdamped particle diffuses at short times. A linear restoring force erases memory of its initial position on a time scale \(\tau=\gamma/k\), where \(k>0\) is the stiffness and \(\gamma>0\) is the drag coefficient.
+
+**Derivation.** Consider the stationary process \(dx=-(x/\tau)\,dt+\sqrt{2D}\,dW_t\) with diffusivity \(D\) and a standard Wiener process \(W_t\). The restoring drift contributes \(-2\langle x^2\rangle/\tau\) to the time derivative of the second moment. The noise contributes \(2D\), from the variance of a short increment divided by its duration. Balancing the two gives \(\langle x^2\rangle=D\tau\). For a positive lag \(s\), future noise increments are independent of the initial position, so \(C(s)=\langle x(t+s)x(t)\rangle\) obeys \(C'=-C/\tau\). Expanding the squared displacement gives
+
+\[
+\mathrm{MSD}(s)=2[C(0)-C(s)]=2D\tau(1-e^{-s/\tau}).
+\]
+
+**Read the curve.** Increasing \(k\) at fixed \(D,\gamma\) lowers the plateau and brings the crossover forward. The short-time slope stays at \(2D\). At long times the two positions become uncorrelated, so their difference has twice the variance of one position.
+
+**Measurement.** Independent, zero-mean localization errors of variance \(\sigma^2\) in each frame add \(2\sigma^2\) to the MSD at distinct frames. Inferring stiffness from the plateau now also requires a calibration of the error and knowledge of \(D\gamma\).
+
+**Numerics.** Euler–Maruyama with step \(h\) has a one-step multiplier \(a=1-h/\tau\). Stationarity requires \(V=a^2V+2Dh\), giving \(V=D\tau/(1-h/(2\tau))\) for \(0<h<2\tau\). A stable integrator can therefore overestimate the plateau. Halve the integration step while holding the physical observation interval fixed to test this effect.
+
+Once the results are understood, continue to [discussion and synthesis](synthesis.md).

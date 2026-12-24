@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read Paper"
+  short_description: "Map papers, reason from first principles, and trace lab work"
+  default_prompt: "Use $read-paper to teach me this paper in my preferred language. Start with the field's open question and help me design a way to answer it."
