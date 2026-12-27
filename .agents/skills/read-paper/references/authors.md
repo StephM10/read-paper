@@ -12,6 +12,8 @@ Trace backward to the work that supplied a method, prediction or unresolved prob
 
 Usually select three to five representative works when sources support that many. For each, explain what became measurable, calculable or distinguishable and what the next work carried forward, changed or abandoned. Justify selection through a technical contribution, a shift in the question, sustained use or independent testing. Draw separate branches for parallel projects. Publication order alone establishes chronology.
 
+For every scientific turning point, pair the group's reported advance with what its result and method establish. State which claim the next paper tested, narrowed or left open. Flag reuse of the same samples, dataset or analysis when assessing apparent corroboration. Distinguish independent replication from a new analysis or repeated citation. Carry that distinction into the map. A paper can be historically influential while its mechanism remains unresolved.
+
 ## Document connections
 
 Give a source for each relationship. Distinguish coauthorship, joint correspondence, a credited method or dataset, explicit intellectual inheritance and parallel research on a shared topic. Use confirmed biographies or institutional records for mentorship and employment. Distinguish a one-time collaboration from repeated joint work. Keep ambiguous matches visible.

@@ -18,7 +18,7 @@ For a regular chat, copy the [standalone prompt](System_Prompt.txt) and attach t
 
 ## Try it
 
-Attach a paper or provide a title, DOI, URL or excerpt. The skill follows the language of your request. Specify another output language whenever you like.
+Attach a paper or provide a title, DOI, URL or excerpt. The skill follows the language of your request. Each self-contained note introduces key terms with their English equivalents and expands abbreviations on first use.
 
 | Goal | Example request |
 | --- | --- |
@@ -29,11 +29,19 @@ Attach a paper or provide a title, DOI, URL or excerpt. The skill follows the la
 | Finish in one pass | `$read-paper Read the full paper, cover all figure panels, and compare our design with the authors' route. Write the notes in Spanish.` |
 | Trace a group | `$read-paper Find the corresponding author's key papers, recent directions and documented collaborations.` |
 
+## How strong is the evidence?
+
+All three modes evaluate the support for individual claims. A reliable measurement can leave the mechanism open. The lesson identifies the comparison that matters, the strongest conclusion it supports and the method or control that sets the limit.
+
+- **Overview.** Each paragraph and map preserves that distinction, even when only an abstract is available.
+- **Close reading.** Trace the measurement, derivation or simulation behind the result. Check which alternative the evidence can distinguish.
+- **Research program.** Follow the evidence behind each turning point. Identify shared data and independent tests of the group's interpretation.
+
 ## What an overview looks like
 
 Each paper gets a short note and a map. A batch ends with a comparison across papers. Here is a constructed example, with hypothetical observations.
 
-**Does a shallow short-time slope imply subdiffusion?** A tracking study measures the same sample at two localization precisions. The short-lag mean squared displacement rises more slowly on a log–log plot when localization is less precise. Independent, unbiased errors in the two positions add a constant to the squared displacement on average. That offset can explain a shallow slope even for ordinary diffusion. A useful check is whether the slope stays below one after correcting for independently calibrated localization errors.
+**Does a shallow short-time slope imply subdiffusion?** A tracking study measures the same sample at two localization precisions. The short-lag mean squared displacement (MSD) rises more slowly on a log–log plot when localization is less precise. When localization errors are independent across frames and independent of the motion, a constant error variance adds a fixed offset to the MSD at positive lags. That offset can flatten the slope even for ordinary diffusion. The comparison supports a contribution from measurement error. Whether subdiffusion persists after calibration remains open.
 
 ```mermaid
 flowchart TD

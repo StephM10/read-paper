@@ -11,7 +11,7 @@ Teach each group of results as a connected explanation.
 1. What did the last result leave open? Predict what the two explanations would look like on these axes, in this image or in the relevant limit.
 2. Why can this method answer the question? Follow one variable from its physical definition to a plotted point, a measured signal or a derived relation. Use the relevant sections below.
 3. Inspect the actual panels alongside their legends and methods. Explain the axes, units, normalization, comparison group, sampling window and uncertainty that affect interpretation. Give direction and magnitude, label estimates read from a graph, and distinguish schematics, representative cases, population statistics, fits and independent predictions. Call out informative negative results.
-4. Which comparison changes the judgment? Derive how the most consequential alternative could produce the observed effect. Check what the existing controls address. State the narrow conclusion that survives and the additional premise required by the authors' stronger explanation. Use the remaining ambiguity to motivate the next result.
+4. Give a verdict for each claim this result is used to support. Cite the decisive panel, method or equation and state the strongest defensible conclusion before comparing it with the authors' interpretation. If relevant, identify where the wording shifts from association to causation, a proxy to a mechanism, or one model to a broader population. Use the remaining ambiguity to motivate the next result.
 
 In guided mode, stop at a natural scientific decision. Keep track of completed panels and the next question. Return to the original argument after a detour. At the end, account for every panel by identifier, grouping panels only when their roles match. A caption alone supports a report of the authors' description. Identify inaccessible images, movies and supplementary controls, and state the implications of each material gap.
 
@@ -29,7 +29,13 @@ Teach an unfamiliar technique at first use. Trace one sample through the actual 
 
 When the paper abbreviates a method, consult its supplement, the protocol it says it used and the original methods paper as needed. Distinguish the technique's general principle, the settings reported for this study and assumptions introduced to fill an explanatory gap. Leave missing numerical settings unknown and identify what cannot be resolved without them.
 
-For the decisive comparison, check what changed along with the intended intervention. Identify the independent sampling unit and the meaning of the error bars. Consider sensitivity, time resolution and spatial resolution where they limit inference. Separate trajectories of the same object from comparisons across samples or stages. Distinguish a documented bias from a possible confound. Derive its expected effect and check the control that addresses it. Return to what the data support before discussing a favored mechanism.
+Work through the most consequential link between the readout and the claim. Use the checks that can actually change the answer.
+
+- **Measurement reliability.** Compare the effect with uncertainty, calibration error, temporal and spatial resolution or the detection threshold in the same units where possible. Check the independent sampling unit, replication and error bars. Ask whether selection, normalization or signal processing could change the sign or magnitude. Distinguish documented bias from a possible confound.
+- **What the readout identifies.** Even an exact measurement may fit multiple mechanisms. Give the strongest specific alternative, explain how it generates this readout and identify the control that tests it. For interventions, check what else changed, timing, specificity and whether a rescue or independent perturbation separates the explanations. Cross-sectional differences alone leave within-object time order unresolved.
+- **Negative results.** Check the observation window, sensitivity and positive controls. State what sizes and durations of effect could have been detected. If the paper does not provide that bound, limit the conclusion to what the assay detected under the reported conditions.
+
+End the explanation at the level the evidence earns. For example, in a hypothetical experiment, two fixed-cell images per condition could illustrate where a signal occurs. Quantification across independent samples could support a population difference. Inferring that individual objects moved between the two locations would require evidence linking their positions over time.
 
 ## Simulation · Separate model predictions from numerical and observational effects
 
@@ -55,7 +61,9 @@ This is a constructed one-dimensional example of mean squared displacement (MSD)
 
 **Read the curve.** Increasing \(k\) at fixed \(D,\gamma\) lowers the plateau and brings the crossover forward. The short-time slope stays at \(2D\). At long times the two positions become uncorrelated, so their difference has twice the variance of one position.
 
-**Measurement.** Independent, zero-mean localization errors of variance \(\sigma^2\) in each frame add \(2\sigma^2\) to the MSD at distinct frames. Inferring stiffness from the plateau now also requires a calibration of the error and knowledge of \(D\gamma\).
+**Measurement.** Suppose localization errors have zero mean and variance \(\sigma^2\), and are independent across frames and of the motion. Subtracting two positions adds \(2\sigma^2\) to the MSD at distinct frames. Inferring stiffness from the plateau now requires calibration of the error and knowledge of \(D\gamma\).
+
+**Test a competing explanation.** Even free diffusion would give \(M_{\rm obs}(s)=2Ds+2\sigma^2\) for \(s>0\). Its local log–log slope is \(Ds/(Ds+\sigma^2)\), below one at short lags. A shallow slope alone therefore leaves subdiffusion unresolved. Check whether the observed deviation exceeds what independently calibrated errors can explain over the fitted lag window. A residual deviation challenges this noise model but still leaves the physical mechanism open.
 
 **Numerics.** Euler–Maruyama with step \(h\) has a one-step multiplier \(a=1-h/\tau\). Stationarity requires \(V=a^2V+2Dh\), giving \(V=D\tau/(1-h/(2\tau))\) for \(0<h<2\tau\). A stable integrator can therefore overestimate the plateau. Halve the integration step while holding the physical observation interval fixed to test this effect.
 

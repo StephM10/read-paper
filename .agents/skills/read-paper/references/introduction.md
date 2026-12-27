@@ -10,6 +10,8 @@ Trace the field's question as it stood when this work first appeared. Choose the
 
 Show how the Introduction is written. Give each relevant paragraph a job and identify the missing premise or unresolved observation that motivates the next paragraph. Reconstruct the authors' framing faithfully. When checking the field history, distinguish verified earlier findings, the authors' selection of that history and later reinterpretations. If the reader requests an introduction-only exercise, defer outside checks until after the proposed design.
 
+When a prior result motivates the whole study, identify what the earlier method could resolve. Keep any stronger interpretation conditional until the original evidence is checked. If that check would reveal the solution prematurely, note the premise and revisit it after Map A.
+
 ## Derive a design from the problem
 
 Use the introductory background, the specific question, first principles and explicitly declared assumptions. Keep the paper's chosen technique, reported effects, fitted values and later explanations out of the premises. Be especially alert to circular framing. If the study used a new microscope, the original question might concern the order of two events. Derive the required temporal resolution before naming a microscope. A familiar technique is fair to propose when its use follows from independent constraints. For each consequential choice, ask what would justify it if the paper had never been written.

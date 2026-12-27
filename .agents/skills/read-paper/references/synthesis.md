@@ -14,7 +14,7 @@ Use the field-level question, the specific gap in the Introduction and the few r
 Use the same question and comparable decision points for both maps. Preserve the original design in A. Draw B from the paper's actual argument. Keep the diagrams compact enough to recall together, using Mermaid or text arrows. Label important edges and evidence locations. Show competing branches and identify untested links. If the questions diverge, make the fork visible.
 
 - **A, proposed route.** Field question → limit of earlier work → candidate design → contrasting predictions → result that would change the decision.
-- **B, published route.** Field question → specific gap → actual design → evidence with panel or equation → interpretation and scope.
+- **B, published route.** Field question → specific gap → actual design → evidence with panel or equation → supported conclusion. Show any stronger interpretation on a separate, qualified branch. Name the decisive methodological reason at the link it affects.
 
 If a proposal was inspired by a result, show that dependency explicitly. When no initial proposal exists, a fresh first-principles exercise is still useful. Do not attribute a newly generated proposal to an earlier conversation. In an overview, use the individual argument map from [Overview](overview.md) as B, bounded by the material read.
 
@@ -44,7 +44,7 @@ If the reader wants to pursue the issue, choose the next step to match the quest
 
 ## Deliver the notes and improve the lesson
 
-Produce one self-contained note. Open with the version, material inspected, central answer and paired maps. Reconstruct the Introduction, the question-driven methods and results, the Discussion and the comparison of designs. Include a compact panel index with the role and inspection status of each group. Place corrections from the conversation where they belong while preserving the original prediction. Identify the consequences of any missing evidence.
+Produce one self-contained note. Open with the version, material inspected, central answer and paired maps. Reconstruct the Introduction, the question-driven methods and results, the Discussion and the comparison of designs. In the panel index, give each group's role, inspection status and the claim it can sustain. Reconcile conflicting panels or state the unresolved disagreement. Carry each correction into the relevant passage while preserving the original prediction.
 
 At the end of each full reading, review the exchange for one concrete teaching improvement. Identify what confused the reader, what explanation helped, and how to test transfer on another example. Apply it to the current notes. A one-pass lesson can reveal a gap in the explanation, but reader understanding requires evidence from the reader.
 
