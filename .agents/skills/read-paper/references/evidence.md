@@ -23,6 +23,17 @@ In guided mode, stop at a natural scientific decision. Keep track of completed p
 
 **Picture the result.** Explain how the dominant balance changes as a parameter varies. Derive the characteristic scale from competing terms or an appropriate limit. Relate an equation to a specific feature of a curve, phase boundary or configuration. Check dimensions, signs and at least one informative limit where applicable. Say what follows within the model and which observation would test its relevance in the physical system.
 
+### What did the data leave to predict?
+
+When a theoretical model or simulation is compared with data, follow the relevant observable from model construction through the final plot. Weave these checks into the explanation of the claim.
+
+- **Model construction.** Which data constrained which interactions, parameters or model choices? Separate assumptions and independently supplied constants from quantities inferred here.
+- **Post-processing and calibration.** Check the Methods, captions and supplements for later adjustments. State which observable set which scale, offset, threshold or other parameter, and whether it was reset for each condition. Even a model with no adjustable parameters in its equations can acquire a fitted scale in the comparison. If the procedure is unclear, leave independence unresolved.
+- **New evidence.** After fitting, model selection and calibration, what could still have come out differently? Separate agreement enforced by construction, a further constraint from the same sample and a test on independent observations withheld from all those choices. A new statistic may add information even when it shares data. A new dataset may itself supply a calibration. Identify the specific feature tested and say how much it adds beyond earlier work and the fit. A new theoretical result can stand on its own without new empirical validation.
+- **Mechanism.** When the authors infer a physical mechanism from structural agreement, name the physical assumption that permits that inference and check its support. If another mechanism could reproduce the structure, identify a measurement or perturbation on which the predictions differ.
+
+**Hypothetical example.** A polymer model infers interactions from average contact frequencies. The authors then choose a length unit so the simulated median radius of gyration matches the imaging data. That median fixes the scale. The ratio of the upper to lower quartile is unchanged by a common length scale. If unused in fitting or selection, it tests one aspect of distribution shape. Using those same images adds a constraint within the sample. Predicting that ratio in an independent sample with all choices fixed adds a separate test. Interpreting the fitted interactions as equilibrium forces assumes equilibrium sampling. Driven motion could yield the same static distribution. A persistent net probability current around a cycle of conformations would challenge detailed balance.
+
 ## Experiment · Reconstruct a measurement
 
 Teach an unfamiliar technique at first use. Trace one sample through the actual measurement. What object is labeled or perturbed? How does the signal arise? What does the instrument record? How do calibration, selection and processing generate the reported statistic? Explain the proxy relation, ideally with a measurement equation, and show another change that could mimic a change in the target variable.
@@ -43,7 +54,7 @@ Identify the simulation's job in this claim. A numerical solution needs a link t
 
 - **Model.** Use the physical picture above. Distinguish imposed rules, fitted parameters, emergent behavior and additional interpretations. Explain the mapping to physical units and parameter combinations the data cannot separately identify.
 - **Implementation.** Walk through one update or sampling step. Check reported software, algorithm, step size, system size, boundaries, initial conditions, relaxation and sampling duration. Choose the convergence, finite-size, correlation-time or replication check that matters most for the claim. Separate reported checks from suggested ones.
-- **Observation.** Compute one statistic from a frame or trajectory. Explain averaging order, selection, normalization and uncertainty. Match projection, exposure, noise and analysis to the experiment where relevant. Identify data used to fit parameters and those used for validation.
+- **Observation.** Compute one statistic from a frame or trajectory. Explain averaging order, selection, normalization and uncertainty. Match projection, exposure, noise and analysis to the experiment where relevant. When comparing to data, apply the [model and calibration checks](#what-did-the-data-leave-to-predict) above.
 
 In mixed papers, follow the logic between methods. A theory might predict a scaling, simulations locate its breakdown, and an experiment test an observable related to it. Make the transformations between quantities explicit.
 

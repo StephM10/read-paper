@@ -18,7 +18,7 @@ For a regular chat, copy the [standalone prompt](System_Prompt.txt) and attach t
 
 ## Try it
 
-Attach a paper or provide a title, DOI, URL or excerpt. The skill follows the language of your request. Each self-contained note introduces key terms with their English equivalents and expands abbreviations on first use.
+Attach a paper, provide a title, DOI, URL or excerpt, or name a researcher or lab. The skill follows the language of your request. Each self-contained note introduces key terms with their English equivalents and expands abbreviations on first use.
 
 | Goal | Example request |
 | --- | --- |
@@ -27,31 +27,38 @@ Attach a paper or provide a title, DOI, URL or excerpt. The skill follows the la
 | See a worked solution | `$read-paper What would you try from first principles? Show me before explaining the published design.` |
 | Work through the evidence | `$read-paper Follow one trajectory from the raw positions to the statistic in Figure 2. Explain each assumption.` |
 | Finish in one pass | `$read-paper Read the full paper, cover all figure panels, and compare our design with the authors' route. Write the notes in Spanish.` |
-| Trace a group | `$read-paper Find the corresponding author's key papers, recent directions and documented collaborations.` |
+| Get a brief profile | `$read-paper Introduce the corresponding author's lab before I meet them.` |
+| Expand a branch | `Show me the chromatin branch in more detail. Which predictions were tested independently?` |
+| Get a full profile | `$read-paper Give me the full researcher profile in one pass, including a map for each direction.` |
+
+## Researcher and lab profiles
+
+Both [profile formats](.agents/skills/read-paper/references/authors.md) trace how a researcher approaches a problem. What was hard to explain at the time? Which physical insight suggested what to calculate or measure? The representative papers show how the researchers pursued that idea and what they learned.
+
+The **brief profile** is the default. In about two minutes, you get a short career sketch across institutions, one worked example of that reasoning, a tree of the main directions, a paper to read and a question to ask. Follow up by naming a branch, asking a question or requesting a missing section such as collaborations.
+
+Ask for the **full profile** to get the career timeline, research tree, branch maps, the reasoning behind key turns in each branch, collaborators, recent work, discussion questions and reading paths in one response. Scientific turning points determine how many papers to include.
 
 ## How strong is the evidence?
 
 All three modes evaluate the support for individual claims. A reliable measurement can leave the mechanism open. The lesson identifies the comparison that matters, the strongest conclusion it supports and the method or control that sets the limit.
 
-- **Overview.** Each paragraph and map preserves that distinction, even when only an abstract is available.
+- **Overview.** A short paragraph and map show why each advance was needed, how it works and what the decisive comparison establishes.
 - **Close reading.** Trace the measurement, derivation or simulation behind the result. Check which alternative the evidence can distinguish.
 - **Research program.** Follow the evidence behind each turning point. Identify shared data and independent tests of the group's interpretation.
 
 ## What an overview looks like
 
-Each paper gets a short note and a map. A batch ends with a comparison across papers. Here is a constructed example, with hypothetical observations.
+When several papers use the same model or measurement, the overview first explains how it works through one concrete example or sketch. The paragraph and map together explain each paper's argument. The map shows what prompted the question and how the evidence answers it. Panel labels help the reader locate the decisive results. A batch ends with a comparison across papers. The observations and panel labels below are hypothetical.
 
-**Does a shallow short-time slope imply subdiffusion?** A tracking study measures the same sample at two localization precisions. The short-lag mean squared displacement (MSD) rises more slowly on a log–log plot when localization is less precise. When localization errors are independent across frames and independent of the motion, a constant error variance adds a fixed offset to the MSD at positive lags. That offset can flatten the slope even for ordinary diffusion. The comparison supports a contribution from measurement error. Whether subdiffusion persists after calibration remains open.
+**Can tracking error mimic subdiffusion?** Even a stationary bead appears to move when two measurements of its position differ. For independent localization errors of fixed variance unrelated to motion, the mean squared displacement (MSD) gains the same offset at every positive lag. The offset flattens the log–log slope most at short lags, where the true MSD is small. At fixed dynamics and exposure time, poorer localization precision produces a shallower short-lag slope, implicating measurement error. To check whether the shallow slope persists, estimate the offset with immobilized beads under matched imaging conditions and subtract it before fitting again.
 
 ```mermaid
 flowchart TD
-    Q["Why is the short-lag slope shallow?"] --> M["Genuine subdiffusion"]
-    Q --> E["Position measurement error"]
-    M --> T["Vary localization precision at fixed sample dynamics"]
-    E --> T
-    T --> R["Lower precision gives a shallower apparent slope"]
-    R --> I["Measurement error can contribute"]
-    I --> U["Does a residual effect survive calibration?"]
+    Q["A shallow slope can suggest subdiffusion.<br/>Could tracking error mimic it?"]
+    Q --> T["Vary tracking precision at fixed dynamics and exposure"]
+    T --> R["Poorer precision gives a shallower short-lag slope<br/>of the mean squared displacement (Fig. 1b)"]
+    R --> I["Tracking error can mimic subdiffusion.<br/>The slope after correction remains unknown."]
 ```
 
 ## What a close reading adds

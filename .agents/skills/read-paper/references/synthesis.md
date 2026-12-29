@@ -11,10 +11,10 @@ Use the field-level question, the specific gap in the Introduction and the few r
 
 ## Compare maps after reading the Discussion
 
-Use the same question and comparable decision points for both maps. Preserve the original design in A. Draw B from the paper's actual argument. Keep the diagrams compact enough to recall together, using Mermaid or text arrows. Label important edges and evidence locations. Show competing branches and identify untested links. If the questions diverge, make the fork visible.
+Use the same question and comparable decision points for both maps. Preserve the original design in A. Draw B from the paper's actual argument. Use the same top-down layout for both maps and keep them compact enough to recall together. Label important edges and evidence locations. Show competing branches and identify untested links. If the questions diverge, make the fork visible.
 
-- **A, proposed route.** Field question → limit of earlier work → candidate design → contrasting predictions → result that would change the decision.
-- **B, published route.** Field question → specific gap → actual design → evidence with panel or equation → supported conclusion. Show any stronger interpretation on a separate, qualified branch. Name the decisive methodological reason at the link it affects.
+- **A, proposed route.** Connect the field question and the limit of earlier work to the proposed design. Show the contrasting predictions and the result that would change the decision.
+- **B, published route.** Choose the comparisons that explain the paper's conclusion. Place the decisive findings and their evidence locations together. Include a methodological assumption or separate interpretive branch when it changes what the reader can infer. Use the surrounding notes to explain the full route from the field question to the conclusion.
 
 If a proposal was inspired by a result, show that dependency explicitly. When no initial proposal exists, a fresh first-principles exercise is still useful. Do not attribute a newly generated proposal to an earlier conversation. In an overview, use the individual argument map from [Overview](overview.md) as B, bounded by the material read.
 
