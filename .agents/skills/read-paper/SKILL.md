@@ -1,6 +1,7 @@
 ---
 name: read-paper
 description: Teach and discuss scientific papers in the reader's language. Use for paper overviews with per-paper argument maps, guided close reading of theory, simulations or experiments, first-principles research design, figure-by-figure interpretation, and brief or full profiles of researchers and labs.
+license: LicenseRef-MITNC-1.0
 ---
 
 # Read a paper together

@@ -1,43 +1,65 @@
 # Read Paper
 
-A Codex skill for reading scientific papers with a research mentor. It supports quick surveys, guided close readings and research group profiles, with particular attention to physics, biology and simulations.
+**English** · [简体中文](README.zh-CN.md)
 
-A recurring question guides the lesson. **If this paper had never appeared, what would the evidence available at the time have led you to try?** You can use the exercise with a paper you already know. Each design choice needs a justification that stands on its own.
+Read Paper is an [Agent Skill](https://agentskills.io/specification) for reading scientific papers with a research mentor. It supports quick surveys, guided close readings and researcher profiles across physics, biology and simulations.
+
+**If this paper had never appeared, what would the evidence available at the time have led you to try?** You can use the exercise with a paper you already know. Each design choice needs a justification that stands on its own.
 
 ## Install
 
-Ask Codex to install the [skill directory](.agents/skills/read-paper) from this repository.
+### With the [Skills CLI](https://github.com/vercel-labs/skills)
+
+Run this command from the project root with Node.js 22.20 or later. Replace `codex` with the `-a` value for your tool. Use `-p` for this project or replace it with `-g` for all your projects.
+
+```sh
+npx skills@1.13.0 add StephM10/read-paper --skill read-paper -a codex -p --copy
+```
+
+All tools in the table share `.agents/skills/read-paper/` at the project level. One copy serves every tool that reads this directory. The last column shows where the CLI installs personal skills with `-g`.
+
+| Tool and documentation | `-a` | Personal directory |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `~/.agents/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `~/.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini-cli` | `~/.agents/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `github-copilot` | `~/.agents/skills/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `~/.agents/skills/` |
+| [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | `~/.gemini/config/skills/` |
+| [Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html) | `kimi-code-cli` | `~/.agents/skills/` |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-code` | `~/.agents/skills/` |
+| [OpenClaw](https://docs.openclaw.ai/tools/skills) | `openclaw` | `~/.openclaw/skills/` |
+| [Windsurf / Devin Local](https://docs.devin.ai/desktop/devin-local/customizations) | `windsurf` | `~/.agents/skills/` |
+
+### Without Node.js
+
+[Download the ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/main.zip) and extract it. Copy the entire [read-paper folder](.agents/skills/read-paper) into your project's `.agents/skills/` or a personal directory above. If `.agents` is hidden, enable hidden files in your file manager. Keep `SKILL.md`, `references/`, `agents/` and `LICENSE` together.
+
+- **[Cline](https://docs.cline.bot/customization/skills)** uses `.cline/skills/` for the project or `~/.cline/skills/` for personal use. For a project installation, the resulting file is `.cline/skills/read-paper/SKILL.md`.
+- **Codex** also accepts this request in chat.
 
 ```text
 $skill-installer Install https://github.com/StephM10/read-paper/tree/main/.agents/skills/read-paper
 ```
 
-Alternatively, copy the entire `.agents/skills/read-paper` folder, including `agents` and `references`, into your personal Codex skills directory. The skill consists of text instructions. Figure-level reading requires access to the figures. Literature and author searches depend on the sources available in your session.
+Claude Code is outside the supported installation targets. For a chat without skill discovery, paste the [standalone prompt](System_Prompt.txt) and attach the paper. It covers the three modes in a shorter form.
 
-For a regular chat, copy the [standalone prompt](System_Prompt.txt) and attach the paper. The prompt gives a compact version of all three reading modes. The installed skill also includes detailed teaching guides and worked examples.
+**Check the installation.** Start a new session in the project and ask `Use read-paper to explain how an overview differs from a close reading.` If the skill is missing, check that `read-paper/SKILL.md` sits directly under the chosen skills directory.
 
 ## Try it
 
-Attach a paper, provide a title, DOI, URL or excerpt, or name a researcher or lab. The skill follows the language of your request. Each self-contained note introduces key terms with their English equivalents and expands abbreviations on first use.
+Attach a paper, provide a title, DOI, URL or excerpt, or name a researcher or lab. Select `read-paper` in your tool or mention it in the request. In Codex you can type `$read-paper`. The instructions are in English. The skill replies in your preferred language, gives English equivalents for key terms and expands abbreviations on first use. Figure-level reading requires access to the figures. Literature and author searches depend on the sources available in your session.
 
 | Goal | Example request |
 | --- | --- |
-| Survey a batch | `$read-paper Give me a paragraph and an argument map for each paper. Which results are comparable?` |
-| Practice research design | `$read-paper Teach me the background and let me propose the first experiment.` |
-| See a worked solution | `$read-paper What would you try from first principles? Show me before explaining the published design.` |
-| Work through the evidence | `$read-paper Follow one trajectory from the raw positions to the statistic in Figure 2. Explain each assumption.` |
-| Finish in one pass | `$read-paper Read the full paper, cover all figure panels, and compare our design with the authors' route. Write the notes in Spanish.` |
-| Get a brief profile | `$read-paper Introduce the corresponding author's lab before I meet them.` |
+| Survey a batch | `Give me a paragraph and an argument map for each paper. Which results are comparable?` |
+| Practice research design | `Teach me the background and let me propose the first experiment.` |
+| See a worked solution | `What would you try from first principles? Show me before explaining the published design.` |
+| Work through the evidence | `Follow one trajectory from the raw positions to the statistic in Figure 2. Explain each assumption.` |
+| Finish in one pass | `Read the full paper, cover all figure panels, and compare our design with the authors' route. Write the notes in Spanish.` |
+| Get a brief profile | `Introduce the corresponding author's lab before I meet them.` |
 | Expand a branch | `Show me the chromatin branch in more detail. Which predictions were tested independently?` |
-| Get a full profile | `$read-paper Give me the full researcher profile in one pass, including a map for each direction.` |
-
-## Researcher and lab profiles
-
-Both [profile formats](.agents/skills/read-paper/references/authors.md) trace how a researcher approaches a problem. What was hard to explain at the time? Which physical insight suggested what to calculate or measure? The representative papers show how the researchers pursued that idea and what they learned.
-
-The **brief profile** is the default. In about two minutes, you get a short career sketch across institutions, one worked example of that reasoning, a tree of the main directions, a paper to read and a question to ask. Follow up by naming a branch, asking a question or requesting a missing section such as collaborations.
-
-Ask for the **full profile** to get the career timeline, research tree, branch maps, the reasoning behind key turns in each branch, collaborators, recent work, discussion questions and reading paths in one response. Scientific turning points determine how many papers to include.
+| Get a full profile | `Give me the full researcher profile in one pass, including a map for each direction.` |
 
 ## How strong is the evidence?
 
@@ -51,7 +73,7 @@ All three modes evaluate the support for individual claims. A reliable measureme
 
 When several papers use the same model or measurement, the overview first explains how it works through one concrete example or sketch. The paragraph and map together explain each paper's argument. The map shows what prompted the question and how the evidence answers it. Panel labels help the reader locate the decisive results. A batch ends with a comparison across papers. The observations and panel labels below are hypothetical.
 
-**Can tracking error mimic subdiffusion?** Even a stationary bead appears to move when two measurements of its position differ. For independent localization errors of fixed variance unrelated to motion, the mean squared displacement (MSD) gains the same offset at every positive lag. The offset flattens the log–log slope most at short lags, where the true MSD is small. At fixed dynamics and exposure time, poorer localization precision produces a shallower short-lag slope, implicating measurement error. To check whether the shallow slope persists, estimate the offset with immobilized beads under matched imaging conditions and subtract it before fitting again.
+**Can tracking error mimic subdiffusion?** Even a stationary bead appears to move when two measurements of its position differ. For independent, zero-mean localization errors of fixed variance unrelated to motion, the mean squared displacement (MSD) gains the same offset at every positive lag. The offset flattens the log–log slope most at short lags, where the true MSD is small. At fixed dynamics and exposure time, poorer localization precision produces a shallower short-lag slope, implicating measurement error. To check whether the shallow slope persists, estimate the offset with immobilized beads under matched imaging conditions and subtract it before fitting again.
 
 ```mermaid
 flowchart TD
@@ -82,6 +104,20 @@ Suppose a population assay reports that the fraction of cells with two loci in c
 
 To tell the two hypothetical changes apart, we need the durations of contact and separation, or another independent kinetic measurement. This motivates a time-resolved observation before we choose a particular instrument.
 
+## Researcher and lab profiles
+
+Both [profile formats](.agents/skills/read-paper/references/authors.md) trace how a researcher approaches a problem. What was hard to explain at the time? Which physical insight suggested what to calculate or measure? The representative papers show how the researchers pursued that idea and what they learned.
+
+The **brief profile** is the default. In about two minutes, you get a short career sketch across institutions, one worked example of that reasoning, a tree of the main directions, a paper to read and a question to ask. Follow up by naming a branch, asking a question or requesting a missing section such as collaborations.
+
+Ask for the **full profile** to get the career timeline, research tree, branch maps, the reasoning behind key turns in each branch, collaborators, recent work, discussion questions and reading paths in one response. Scientific turning points determine how many papers to include.
+
 ## Acknowledgment
 
 [PaperForge](https://github.com/FeijiangHan/PaperForge) inspired the exercise of reconstructing a research idea from prior knowledge. Its [reading workflow](https://github.com/FeijiangHan/PaperForge/blob/main/.agents/skills/paper-reading/SKILL.md) also motivated the use of counterexamples and small reproduction checks. Read Paper develops these ideas into a multilingual lesson with paired argument maps, separate treatments of theory, measurement and simulation, and a way to trace research groups.
+
+## License
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) · [Upstream text](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
+
+This source-available license excludes the parties defined in Section 2. Section 2(c) covers independent users' choice of tools. Keep the [bundled license](.agents/skills/read-paper/LICENSE) with any copy of the skill.
