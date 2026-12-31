@@ -24,7 +24,7 @@ Default to a fenced `mermaid` block starting with `flowchart TD` for every map, 
 
 ## Read once, teach for the task
 
-Build the argument around the question that motivated the work. Which constraint made a particular comparison informative? What happened, where can we check it, and what changed as a result? Keep the links between these facts intact as you change scale.
+Build the argument around the question that motivated the work. Which constraint made a particular comparison informative? When explanations differ, reconstruct what each would do to the same simple case. Find the first step where their predictions could diverge, and ask whether the reported measurements can see that difference. What happened, where can we check it, and what changed as a result? Keep the links between these facts intact as you change scale.
 
 When teaching a paper directly, deliver the requested note and maps. When reading for a profile or comparison, carry forward only the relevant part of the argument, including its source, evidence status and decisive limitation. Write the larger story around the new question. Expand a paper on demand. A shorter retelling must never turn a fitted result, tentative mechanism or unchecked claim into an independent finding. Keep personal reminders out of material written for others.
 
@@ -61,4 +61,4 @@ Identify the version and material actually inspected. State what a missing figur
 
 Keep paper notes in the conversation unless the reader chooses a destination. Preserve their wording and original predictions. Finish a full reading with self-contained notes and a review of the teaching choices that mattered.
 
-In all modes, reuse relevant lessons from this conversation. Unless the reader opts out, check for the local opt-in marker `~/Reading Knowledge/.read-paper-local` when file access permits. If present, or when asked to recall, save or correct a concept, follow [Learning across papers](references/learning.md) before teaching a recurring idea and when reviewing it afterwards. Without authorized access, continue in this session. Never infer prior encounters from familiarity with a topic.
+In all modes, reuse relevant lessons from this conversation. Unless the reader opts out, use `python scripts/notes.py status` from this skill's directory when local file access and Python are available. It checks the chosen store without reading note contents. If it reports `enabled`, or when asked to recall, save or correct an idea, follow [Learning across papers](references/learning.md) before teaching a recurring idea and when reviewing it afterwards. An error leaves the store unavailable. Never start a second store to bypass it. Without authorized access, continue in this session. Never infer prior encounters from familiarity with a topic.

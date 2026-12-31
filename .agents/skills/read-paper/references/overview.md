@@ -49,7 +49,7 @@ Check that the answer addresses the opening question. To save space, trim second
 
 **Physical picture.** Show the new step in one or two sentences or a small branch of the same map. Reuse the shared explanation without repeating it. Choose the explanation that fits the contribution.
 
-- For theory or simulation, show how a local interaction or constraint changes the system and what a reader would expect to observe. Distinguish imposed rules, fitted quantities and emergent behavior.
+- For theory or simulation, picture one update. What acts on what, where does its magnitude or direction come from, and what changes as a result? If a constraint matters, say whether it holds at each event, on average or after processing. Use one short equation or sketch when it makes the distinction clearer. Distinguish imposed rules, fitted quantities and emergent behavior.
 - For an inverse problem, trace the steps from the input data to an inferred quantity and back to a prediction. Explain what remains unidentified if different mechanisms fit the same data.
 - For an experiment, follow one event into the measured signal. Explain how the method shapes the signal and which explanations it can distinguish.
 - For a discovery with an unknown mechanism, show the pattern that changed the question and leave the mechanism open.
@@ -82,6 +82,6 @@ With only a title, try to locate the paper. If it stays inaccessible, map the st
 
 ## Across papers
 
-After the individual entries, write one synthesis paragraph. Identify the shared question when there is one. Show what each paper inherited and which new question it could address. Ask what removing a paper would change in our understanding. Trace a shared dataset, a distinct regime or a conflicting result when it changes that answer. Separate independent confirmation from a new use of the same observations. Compare results where the scales, observables and populations allow it. Recommend one high-value follow-up check when justified. An optional cross-paper diagram supplements the individual maps. For a single paper, stop after its own entry.
+After the individual entries, write one synthesis paragraph. Identify the shared question when there is one. Show what each paper inherited and which new question it could address. Ask what removing a paper would change in our understanding. Trace a shared dataset, a distinct regime or a conflicting result when it changes that answer. Separate independent confirmation from a new use of the same observations. If two models address the same phenomenon, ask why each modeling choice was plausible and put the same minimal configuration into both. Show one consequence of the differing rules before comparing the reported observables. If the rules coincide and only sampling, normalization or calibration differs, explain that difference instead. Compare results where the scales, observables and populations allow it. Recommend one high-value follow-up check when justified. An optional cross-paper diagram supplements the individual maps. For a single paper, stop after its own entry.
 
 If asked for paired maps, first sketch the test justified by the prior problem and state what outcome would change that proposal. Then show the published comparison and result at the same decision point. Preserve the distinction when condensing either map.

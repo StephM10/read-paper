@@ -24,6 +24,8 @@ At screening depth a title establishes a topic. An abstract can support an attri
 
 Ask what would be lost if a candidate disappeared. Retain the work that opens a question, introduces a needed idea, changes a comparison, limits a conclusion or independently tests it. Group redundant extensions. A well-designed replication can matter as much as the first report. Leave unresolved identifiers out of the verified set.
 
+When a label covers different mechanisms, search for the operation and the constraint behind each one. Retain a study whose equation, implementation or control would settle the difference. Name the decisive item to open and leave missing details unresolved.
+
 Recommend an **overview** to establish the contribution and physical picture. Recommend **targeted close reading** when a derivation, control, calibration, measurement limit or data split could change the verdict. Reserve a **full close reading** for a paper whose argument or design the reader needs to reconstruct. Select depth by scientific need, separately from access and answer length.
 
 For direct use, open with the question, then give a short reading path with verified links, the purpose of each choice and the next check. Close with the search date, actual sources, consequential gaps and why the search stopped. Preserve exact queries, filters, seeds and inclusion decisions when reproducibility is requested. Describe exploratory coverage honestly. Avoid declaring a systematic review from an exploratory search.

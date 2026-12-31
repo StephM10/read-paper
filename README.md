@@ -85,7 +85,9 @@ By default, notes stay in the conversation. To enable local learning, ask the in
 python scripts/notes.py init
 ```
 
-This initializes a dedicated folder at `~/Reading Knowledge` under your home directory. Open it as an Obsidian vault or browse the Markdown files directly. Use an empty folder on first setup. Keep it outside repositories and sync services if you want local-only storage. The helper works locally. Excerpts used in a lesson enter the active agent's context.
+The default folder is `~/Reading Knowledge`. Open it as an Obsidian vault or browse the Markdown files directly. Use an empty folder on first setup. Keep it outside repositories and sync services if you want local-only storage. The helper works locally. Excerpts used in a lesson enter the active agent's context.
+
+**Choosing another folder.** All entry points read one optional local file, `~/.config/read-paper/notes-root.txt`. Put the absolute folder path on one line, without quotes. The note store needs its own opt-in marker. To relocate it, stop edits, check for unfinished writes, move the entire folder including hidden files, and update the local path. Run `python scripts/notes.py status` from an installed skill and confirm a known note with `read`. Keep the path file private.
 
 With file access, the skill looks up relevant concepts by name, [alias](https://obsidian.md/help/aliases) or underlying idea. It saves useful explanations and sources, appends dated corrections and tests the lesson of a correction against a new case. It leaves shared skill changes for separate review. Ask *Use my notes without saving* or *Skip personal notes for this reading* at any time. A chat without file access can still use notes you provide.
 
@@ -143,6 +145,8 @@ Both [profile formats](.agents/skills/read-paper/references/authors.md) trace ho
 The **brief profile** is the default. In about two minutes, you get a short career sketch across institutions, one worked example of that reasoning, a tree of the main directions, a paper to read and a question to ask. Follow up by naming a branch, asking a question or requesting a missing section such as collaborations.
 
 Ask for the **full profile** to get the career timeline, research tree, branch maps, the reasoning behind key turns in each branch, collaborators, recent work, discussion questions and reading paths in one response. Scientific turning points determine how many papers to include.
+
+[One set of readings, two questions](docs/synthesis-pilot.md) shows how a research trajectory and a proposed field review can draw different conclusions from a common set of sources.
 
 ## Maintaining the packages
 

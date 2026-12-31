@@ -8,9 +8,8 @@ from pathlib import Path
 import stat
 import sys
 
-ROOT = Path.home() / "Reading Knowledge"
-MARKER = ROOT / ".read-paper-local"
-PENDING = ROOT / ".read-paper-pending"
+CONFIG = Path.home() / ".config" / "read-paper" / "notes-root.txt"
+PENDING_NAME = ".read-paper-pending"
 VERSION = "read-paper-v1\n"
 
 
@@ -24,29 +23,44 @@ def check_path(path):
         raise ValueError(f"Linked path refused: {path.name}")
 
 
-def open_store(initialize):
-    check_path(ROOT)
-    check_path(MARKER)
+def notes_root():
+    check_path(CONFIG)
+    try:
+        lines = CONFIG.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return Path.home() / "Reading Knowledge"
+    if len(lines) != 1 or not Path(lines[0]).is_absolute():
+        raise ValueError("Set one absolute folder path in notes-root.txt.")
+    return Path(lines[0])
+
+
+def open_store(root, initialize):
+    marker = root / ".read-paper-local"
+    check_path(root)
+    check_path(marker)
     if initialize:
-        ROOT.mkdir(mode=0o700, exist_ok=True)
-    if os.path.lexists(PENDING):
+        root.mkdir(mode=0o700, exist_ok=True)
+    if os.path.lexists(root / PENDING_NAME):
         raise ValueError("Unfinished note transaction. Inspect .read-paper-pending before continuing.")
-    if any((ROOT / name).exists() for name in (".git", "AGENTS.md")) or (ROOT.parent / ".git").exists():
+    if any((root / name).exists() for name in (".git", "AGENTS.md")) or (root.parent / ".git").exists():
         raise ValueError("This folder has its own management rules. Use its authorized workflow.")
-    if initialize and not MARKER.exists():
-        if any(ROOT.iterdir()):
-            raise ValueError("Use an empty Reading Knowledge folder. Existing notes were left untouched.")
-        with MARKER.open("x", encoding="utf-8", newline="\n") as out:
+    if initialize and not marker.exists():
+        if any(root.iterdir()):
+            raise ValueError("Use an empty folder for local notes. Existing notes were left untouched.")
+        with marker.open("x", encoding="utf-8", newline="\n") as out:
             out.write(VERSION)
-    if not MARKER.is_file() or MARKER.read_text(encoding="utf-8") != VERSION:
-        raise ValueError("Local notes are off. Run init only at the reader's request.")
+    if not marker.exists():
+        return False
+    if not marker.is_file() or marker.read_text(encoding="utf-8") != VERSION:
+        raise ValueError("Unrecognized local note marker. Check the selected folder.")
+    return True
 
 
-def note_path(title):
+def note_path(root, title):
     if (not title or title != title.strip() or title[0] == "." or title.endswith(".")
             or any(ord(c) < 32 or c in '<>:"/\\|?*' for c in title)):
         raise ValueError("Supply a single concept title without a path or special filename characters.")
-    path = ROOT / (title + ".md")
+    path = root / (title + ".md")
     if path.is_reserved():
         raise ValueError("Reserved filename. Pick another concept title.")
     check_path(path)
@@ -58,11 +72,12 @@ def revision(data):
 
 
 def save(args, path):
+    pending = path.parent / PENDING_NAME
     body = sys.stdin.buffer.read().decode("utf-8-sig").strip()
     if not body:
         raise ValueError("Supply the Markdown entry on stdin.")
     # Exclusive staging also serializes writers. A crashed writer leaves its draft for review.
-    with PENDING.open("xb") as draft:
+    with pending.open("xb") as draft:
         try:
             if args.action == "new":
                 if path.exists():
@@ -79,17 +94,17 @@ def save(args, path):
             os.fsync(draft.fileno())
         except Exception:
             draft.close()
-            PENDING.unlink()
+            pending.unlink()
             raise
     check_path(path)
     if args.action == "new":
         # Exclusive creation keeps an external editor's new file intact.
-        os.link(PENDING, path)
-        PENDING.unlink()
+        os.link(pending, path)
+        pending.unlink()
     else:
         if path.read_bytes() != old:
             raise ValueError("Concurrent change. Reconcile the draft in .read-paper-pending.")
-        os.replace(PENDING, path)
+        os.replace(pending, path)
     if path.read_bytes() != old + entry:
         raise ValueError("Could not verify the saved note. Check it before trying again.")
     print(path)
@@ -100,6 +115,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("init")
+    commands.add_parser("status", help="Check the configured folder without reading note contents")
     find = commands.add_parser("find")
     find.add_argument("--fields", action="store_true", help="Search only Field - <name> notes")
     find.add_argument("terms", nargs="+")
@@ -111,15 +127,21 @@ def main():
         if command == "append":
             sub.add_argument("revision")
     args = parser.parse_args()
-    open_store(args.action == "init")
+    root = notes_root()
+    enabled = open_store(root, args.action == "init")
+    if args.action == "status":
+        print("enabled" if enabled else "off")
+        return
+    if not enabled:
+        raise ValueError("Local notes are off. Run init only at the reader's request.")
     if args.action == "init":
-        print(ROOT)
+        print(root)
     elif args.action == "find":
         terms = [s.strip().casefold() for s in args.terms]
         if not all(terms):
             raise ValueError("Supply a concept, synonym or mechanism.")
         matches = []
-        for path in sorted(ROOT.glob("*.md")):
+        for path in sorted(root.glob("*.md")):
             if path.name.startswith(".") or (args.fields and not path.stem.casefold().startswith("field - ")):
                 continue
             check_path(path)
@@ -128,11 +150,11 @@ def main():
                 matches.append(path.stem)
         print(json.dumps(matches, ensure_ascii=False))
     elif args.action == "read":
-        data = note_path(args.title).read_bytes()
+        data = note_path(root, args.title).read_bytes()
         print("Revision", revision(data))
         print(data.decode("utf-8-sig"))
     else:
-        save(args, note_path(args.title))
+        save(args, note_path(root, args.title))
 
 
 if __name__ == "__main__":

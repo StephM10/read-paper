@@ -16,6 +16,8 @@ For each consequential statement, can a reader locate the support and tell whose
 
 **Contribution to a larger account.** Return the transferable portion of the argument, including the observation, evidence location, limitation and unresolved question. Preserve links to the source paper and the study behind it. Distinguish same-study reports, reanalysis of the same data, and an independent test. A new statistic can change the constraint without creating another sample. Make a claim about influence, priority or contribution only with evidence for that relationship. Keep internal bookkeeping out of the reader's prose.
 
+When condensing a mechanism comparison, keep the specific change in the rule, its source and the observable that could reveal it. A sentence, a small drawing or one equation can carry this. Preserve whether that consequence was measured, derived here or proposed for a future test. Keep a shared final statistic from erasing a meaningful difference in how it was generated.
+
 **Update.** On correction, propagate the change to the prose, evidence link, map and downstream statement that used it. Preserve the previous proposal and explain why the verdict changed. When consolidating several readings, separate later knowledge from what could justify the original design.
 
 Keep the result in the conversation by default. For an explicitly requested export use the chosen destination and its write rules. Offer portable Markdown with ordinary links and Mermaid when direct writing is unavailable. Never save a paper dossier into a private concept note implicitly. Offer or save a separate transferable principle only under the reader's learning settings.

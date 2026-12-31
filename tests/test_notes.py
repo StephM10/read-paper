@@ -94,6 +94,36 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(set(json.loads(self.cli("find", "tracer mobility"))), {"Exposure", title})
         self.assertIn("Synthetic A", self.cli("read", title))
 
+    def test_relocation_preserves_notes_and_revision(self):
+        self.assertEqual(self.cli("status"), "off")
+        self.assertFalse(self.folder.exists())
+        self.cli("init")
+        title = "Field - Imaging"
+        self.cli("new", title, "--alias", "Optical imaging", body="First observation.")
+        before = self.cli("read", title)
+        destination = self.folder.parent / "Studies" / "Personal notes"
+        destination.parent.mkdir()
+        self.folder.rename(destination)
+        config = self.folder.parent / ".config" / "read-paper" / "notes-root.txt"
+        config.parent.mkdir(parents=True)
+        config.write_text(str(destination) + "\n", encoding="utf-8-sig")
+        self.assertEqual(self.cli("status"), "enabled")
+        self.assertEqual(self.cli("read", title), before)
+        self.cli("append", title, before.splitlines()[0].split()[1], body="New exposure window.")
+        self.assertEqual(json.loads(self.cli("find", "--fields", "exposure")), [title])
+        self.assertFalse(self.folder.exists())
+        (destination / ".read-paper-pending").touch()
+        self.cli("status", error="transaction")
+
+    def test_invalid_config_never_falls_back_to_default(self):
+        self.cli("init")
+        config = self.folder.parent / ".config" / "read-paper" / "notes-root.txt"
+        config.parent.mkdir(parents=True)
+        for bad in ("", "relative", str(self.folder) + "\nsecond path"):
+            config.write_text(bad, encoding="utf-8")
+            self.cli("new", "Misplaced", body="Ignored", error="absolute")
+        self.assertFalse((self.folder / "Misplaced.md").exists())
+
     def test_managed_folder(self):
         self.cli("init")
         (self.folder / "AGENTS.md").touch()

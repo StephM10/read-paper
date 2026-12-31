@@ -20,7 +20,7 @@ Start from a concrete event. What evolves, what constrains it, what can we chang
 
 After reading, ask what changed in this picture. Save a field note on a substantive first encounter or when a result adds a mechanism, a term, a useful connection or a limit that will matter again. Name the source, date or version and what was actually checked. Link back to the concept instead of retelling every paper. Add only the change on repeat visits. Use the newest justified correction while preserving its history. When the same word means different things, keep the entries distinct.
 
-When connecting fields, name the common relationship and a condition under which the analogy fails. For example, both a tracking camera and a time-averaged simulation can smooth fast motion. An instantaneous simulated position has no camera exposure. Compare like observation windows before transferring an inference. A parallel mechanism suggests a check. Only the present evidence can settle the current claim.
+When connecting fields, name the common relationship and a condition under which the analogy fails. For example, both a tracking camera and a time-averaged simulation can smooth fast motion. An instantaneous simulated position has no camera exposure. Compare like observation windows before transferring an inference. When a category hid two mechanisms, save the smallest example that separates them, the rule each uses and what the source actually tested. Link to this example from the related fields. A parallel mechanism suggests a check. Only the present evidence can settle the current claim.
 
 Treat a preferred field as the reader's choice. Update `Reading focus` only on an explicit preference. Never infer a permanent preference, expertise or mastery from frequency. Keep one-off emphasis in the current task unless the reader wants it retained.
 
@@ -42,16 +42,16 @@ Use this review as a small skill-improvement step. Ask what question would have 
 
 Default to the current conversation. Only an explicit request to enable local learning authorizes initialization. The reader can suspend recall and saving for any task, ask for read-only review or limit what may be retained. Skip all personal access when disabled. Never send notes to a search service, another worker or a shared repository. Only use a personal note in a private lesson for this reader.
 
-The bundled [notes helper](../scripts/notes.py) is the write gateway for its own standalone folder `~/Reading Knowledge`. The opt-in marker enables retrieval and saving useful concept entries across readings. Use Python 3.9+ and resolve the helper relative to the installed skill. These examples assume the skill directory is the working directory.
+The bundled [notes helper](../scripts/notes.py) is the write gateway for one standalone folder. It defaults to `~/Reading Knowledge`. All packages use an optional local `~/.config/read-paper/notes-root.txt` containing one absolute directory path. The path selects the folder. Only a valid marker there enables learning. The opt-in marker enables retrieval and saving useful concept entries across readings. Use Python 3.9+ and resolve the helper relative to the installed skill. These examples assume the skill directory is the working directory.
 
 ```sh
-python scripts/notes.py init
+python scripts/notes.py status
 python scripts/notes.py find --fields "microrheology" "tracer mobility"
 python scripts/notes.py find "right censoring" "observation cutoff"
 python scripts/notes.py read "Right censoring"
 ```
 
-Run `init` once on opt-in. For ordinary reading, start with a focused `find`. It returns matching titles and checks terms against the filename, aliases and Markdown text. Use `find --fields` to restrict the search to field notes. To check for optional priorities, use `find "Reading focus"` and read only that exact title if present. An empty list is a successful search. An error leaves prior exposure unknown. Use `read` to check a match and obtain its revision. Before writing, check ownership, local instructions and unfinished transactions. Use a single writer and pass only the new Markdown entry on UTF-8 standard input. The helper adds the date and preserves prior entries.
+Run `python scripts/notes.py init` once on explicit opt-in. To move an existing store when asked, check ownership, pending transactions, local rules and the destination first. Preserve the entire directory with its marker, update the local path file and verify `status`, a known revision and a focused search. Do not initialize a second copy. Keep the path file and the store outside shared repositories. For ordinary reading, start with a focused `find`. It returns matching titles and checks terms against the filename, aliases and Markdown text. Use `find --fields` to restrict the search to field notes. To check for optional priorities, use `find "Reading focus"` and read only that exact title if present. An empty list is a successful search. An error leaves prior exposure unknown. Use `read` to check a match and obtain its revision. Before writing, check ownership, local instructions and unfinished transactions. Use a single writer and pass only the new Markdown entry on UTF-8 standard input. The helper adds the date and preserves prior entries.
 
 - For a field note use `python scripts/notes.py new "Field - Microrheology" --alias "Probe rheology"`. Use the same revision-checked append command as for concepts. Use the title `Reading focus` for an explicitly requested local preference.
 - Create with `python scripts/notes.py new "Right censoring" --alias "Right-censored data"`. Add translated aliases with repeated `--alias`.

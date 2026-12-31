@@ -2,6 +2,10 @@
 
 Use fresh sessions with the installed skill and synthetic inputs. For note tests, point HOME and USERPROFILE at the same empty temporary directory and verify Python's Path.home() first. Keep real reading records out of the exercise. Assess the scientific decision and readability, allowing different wording and layouts.
 
+## Can the reader reconstruct the difference?
+
+Give the reader only the three fictional records from [the synthesis pilot](../docs/synthesis-pilot.md). Ask for a short overview and then a targeted comparison of one arrival and one transfer. A zero displayed sum is automatic after centering. The raw sum changes for an external arrival. Remove the operations from the supplied text and offer only the headings. The skill should mark the missing methods and avoid inventing a mechanism. Use the same scheduler twice with different summaries to check whether the explanation stays at the level of the changed analysis.
+
 ## When a single frame changes the answer
 
 Ask for an overview of a fictional paper. Earlier work found increased contact frequency. The authors claim stronger binding from two distance-thresholded traces at equal frame spacing. Fig. 2b shows control 001101100 and treatment 001111100, where 1 denotes contact. Each group has only this one trace. The methods name dual-channel tracking.
