@@ -6,11 +6,11 @@ The teaching goal is to make each research choice defensible from what was known
 
 Begin with the background portion of the Introduction, up to the point where the authors preview their contribution. When background and findings are interleaved, separate them by meaning. For a short paper without headings, identify the opening passages that perform this function.
 
-Trace the field's question as it stood when this work first appeared. Choose the earlier observations, theories or technical advances that changed which questions could be asked. For each turning point, explain what became possible and which distinction remained unresolved. Connect the specific problem to the broader one. Why did the gap matter then? What consequence followed from leaving it open?
+Start with what the field wanted to explain, measure or predict when this work appeared. Work back from the specific obstacle. Which earlier observation, theory or technique changed what could be done? Under what physical conditions, data limits or mathematical assumptions did it work? Give a concrete case it still could not resolve and explain the consequence. If the study solves an intermediate problem, explain how the missing quantity would constrain the larger problem and what it would still leave undetermined. A reader should understand why it is worth estimating before learning the estimator. Retain a piece of history only when it explains the need for this study or a choice in its design.
 
-Show how the Introduction is written. Give each relevant paragraph a job and identify the missing premise or unresolved observation that motivates the next paragraph. Reconstruct the authors' framing faithfully. When checking the field history, distinguish verified earlier findings, the authors' selection of that history and later reinterpretations. If the reader requests an introduction-only exercise, defer outside checks until after the proposed design.
+Explain how the Introduction narrows the problem. Trace the missing premise or observation that motivates each consequential turn. Reconstruct the authors' framing faithfully. When checking the field history, distinguish verified earlier findings, the authors' selection of that history and later reinterpretations. If the reader requests an introduction-only exercise, defer outside checks until after the proposed design.
 
-When a prior result motivates the whole study, identify what the earlier method could resolve. Keep any stronger interpretation conditional until the original evidence is checked. If that check would reveal the solution prematurely, note the premise and revisit it after Map A.
+When the novelty or the design depends on a prior result, check the relevant passage or figure in the primary source when available. State what was already achieved, where the earlier method stopped and what this paper still had to establish. Attribute an unchecked account to its source. If that check would reveal the solution prematurely, note the premise and revisit it after Map A.
 
 ## Derive a design from the problem
 
@@ -51,4 +51,4 @@ Familiarity alone requires no restart, isolated session, exposure report or spec
 
 Now examine the contribution paragraph. Explain how the authors narrow the question and why their design might resolve it. Check the key earlier sources where needed, especially which parts of a method were inherited and which were changed. Locate any divergence between the question you framed and the one the paper actually tests.
 
-Proceed to [methods and results](evidence.md). Save the verdict on competing designs until after reading the Discussion.
+In a full reading, save the verdict on competing designs until after reading the Discussion.

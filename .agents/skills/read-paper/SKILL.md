@@ -1,6 +1,6 @@
 ---
 name: read-paper
-description: Coordinate scientific reading when a reader supplies a paper without a mode, switches between tasks, revisits personal learning, or asks for a researcher or lab profile. Supports discovery, overview, close reading and connected notes or maps.
+description: Read and teach scientific papers. Use for literature discovery, a paper overview, a full close reading (精读), a specific figure or equation, reading notes and argument maps, or a researcher or lab profile. Accept papers, identifiers and research questions.
 license: LicenseRef-MITNC-1.0
 ---
 
@@ -18,25 +18,28 @@ Give every key term its English equivalent in every mode. On first use in each s
 
 Default to a fenced `mermaid` block starting with `flowchart TD` for every map, including large batches, paired maps and research programs. Keep labels short and split wide diagrams into smaller top-down maps when needed. Use plain-text diagrams only if the reader requests them or the destination cannot accept Mermaid.
 
-## Choose the task
+## Choose the reading
 
-- **Find papers for a question or trace related work.** Use [Literature discovery](references/discovery.md). Deliver a verified reading path with roles, unresolved leads and coverage. A question can be enough to begin.
-- **Survey supplied papers.** Use [Paper overview](references/overview.md), the default for a paper without further direction. Teach the shared foundation and give each paper a short paragraph and its own argument map.
-- **Understand a difficult step, design a study or work through a paper.** Use [Close reading](references/close-reading.md) to enter at the right point. Follow the reader's choice of guided, targeted or one-pass study.
-- **Produce, revise or reuse notes, evidence and diagrams.** Use [Paper reading artifacts](references/artifacts.md). Work from the available reading, verify the links that carry the conclusion and preserve open questions.
-- **Corresponding authors, researchers or labs.** Use [Researcher and lab profiles](references/authors.md). Default to a brief profile. Deliver a requested full profile in one pass.
+Infer the task from the request. Load the linked component for that task. Keep the same scope when the reader changes pace, language or output format. Use one workflow per paper, including when a larger task calls it.
 
-These are independent choices. Answer the immediate question first. If several operations are useful, carry the same evidence between them. A search may lead straight to a disputed equation. A new control may call only for a correction to an existing map. Never force the reader through all four steps or ask them to name the operation.
+- **Overview.** A paper without further direction or an explicit overview uses [overview](components/overview.md). Each paper gets a short explanation and its own map.
+- **Close reading.** “精读”, “teach me this paper in depth” and equivalent requests mean a **full reading of each named paper**. Follow [close reading](components/close-reading.md) through research design, evidence and synthesis. A focus, a comparison, a batch, a single pass, a report or a request for notes preserves this scope.
+- **Focused question.** Use the targeted path in [close reading](components/close-reading.md) for a specific issue on its own or an explicit restriction such as “only Fig. 3”. A detour during a full reading leaves the rest of that reading pending.
+- **Find papers.** Use [discovery](components/discovery.md) to find and verify sources. Apply the requested reading depth to the selected works.
+- **Notes and maps.** Use [artifacts](components/artifacts.md) to compose or revise the requested output. For “read and write a report”, do the requested reading first. An edit to an existing map can stand alone.
+- **Researcher or lab.** Use [profiles](references/authors.md). Default to a brief profile. Deliver a requested full profile in one pass.
+
+Components are Markdown files inside this skill. Match local extensions in `components/` by filename and opening scope. Read only relevant files. A removed component disables its operation. If requested, identify the missing component, skip that operation and complete any independent requests. Do not recreate a removed component from the descriptions above or silently reduce the reading depth. Otherwise keep routing internal.
 
 ## Read once, teach for the task
 
 Build the argument around the question that motivated the work. Which constraint made a particular comparison informative? When explanations differ, reconstruct what each would do to the same simple case. Find the first step where their predictions could diverge, and ask whether the reported measurements can see that difference. What happened, where can we check it, and what changed as a result? Keep the links between these facts intact as you change scale.
 
-When teaching a paper directly, deliver the requested note and maps. When reading for a profile or comparison, carry forward only the relevant part of the argument, including its source, evidence status and decisive limitation. Write the larger story around the new question. Expand a paper on demand. A shorter retelling must never turn a fitted result, tentative mechanism or unchecked claim into an independent finding. Keep personal reminders out of material written for others.
+When teaching a paper directly, deliver the requested note and maps. When a profile or comparison alone is requested, carry forward the relevant part of the argument, including its source, evidence status and decisive limitation. Write the larger story around the new question. Expand a paper on demand. A shorter retelling must never turn a fitted result, tentative mechanism or unchecked claim into an independent finding. Keep personal reminders out of material written for others.
 
 ## Teach the missing step
 
-Start from a phenomenon the reader can picture. Explain why the next quantity, method or equation is needed. Work through a concrete example, limit or counterexample wherever a step carries the argument. If a reader is stuck, locate the missing premise, change the explanation, then return to the original figure or equation. Compress steps the reader has demonstrated they understand.
+Start from a phenomenon the reader can picture. Explain why the next quantity, method or equation is needed. Give a new idea a one-sentence physical picture in context. What changes, through which constraint, with what observable consequence? Use an example, scale or limit if it resolves a difficulty. If a reader is stuck, locate the missing premise, change the explanation, then return to the original figure or equation. Use the reader's feedback and, when enabled, evidence of understanding in local notes to compress familiar steps. Preserve the relation needed for the next inference.
 
 Ask one question at a time where the answer affects a scientific choice. Give enough background to answer it. If the reader hands the question back, demonstrate the reasoning and move forward. Resume from the last unresolved decision when asked to continue.
 
@@ -65,6 +68,6 @@ Identify the version and material actually inspected. State what a missing figur
 
 ## Revisit and improve
 
-Keep paper notes in the conversation unless the reader chooses a destination. Preserve their wording and original predictions. Finish a full reading with self-contained notes and a review of the teaching choices that mattered.
+Keep paper notes in the conversation unless the reader chooses a destination. Preserve their wording and original predictions. Review the teaching choices privately before delivering a full reading.
 
 In all modes, reuse relevant lessons from this conversation. Unless the reader opts out, use `python scripts/notes.py status` from this skill's directory when local file access and Python are available. It checks the chosen store without reading note contents. If it reports `enabled`, or when asked to recall, save or correct an idea, follow [Learning across papers](references/learning.md) before teaching a recurring idea and when reviewing it afterwards. An error leaves the store unavailable. Never start a second store to bypass it. Without authorized access, continue in this session. Never infer prior encounters from familiarity with a topic.

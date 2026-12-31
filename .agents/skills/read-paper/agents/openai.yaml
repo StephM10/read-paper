@@ -1,4 +1,4 @@
 interface:
   display_name: "Read Paper"
-  short_description: "Map papers, test evidence and revisit concepts across readings"
-  default_prompt: "Use $read-paper to teach me this paper in my preferred language. Start with the field's open question and help me design a way to answer it."
+  short_description: "Find, understand and critically assess scientific papers"
+  default_prompt: "Use $read-paper to help me read this scientific paper in my preferred language."

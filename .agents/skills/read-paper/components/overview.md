@@ -1,6 +1,6 @@
 # Overview
 
-Assume the reader has read only the abstract and perhaps part of the Introduction. Help them explain why each paper was needed, how its central idea works and what its evidence settles.
+Assume the reader has read only the abstract and perhaps part of the Introduction. Help them explain why each paper was needed, how its central idea works and what its evidence settles. Use this same unit for a single paper, a batch or input to a larger task. A note or report keeps overview depth.
 
 ## Teach the foundation before using it
 
@@ -56,7 +56,7 @@ Check that the answer addresses the opening question. To save space, trim second
 
 **Critical reading.** For each central claim, state the strongest conclusion the comparison supports and why. Credit the control that resolves an objection. If an alternative survives, explain how it could give the same result and name a discriminating check. Keep the judgment next to the result it qualifies.
 
-When a model is compared with data, [check what remained to predict](evidence.md#what-did-the-data-leave-to-predict). In describing the advance, state any calibration that affects the claim and say what the comparison tested beyond the fit and whether the evidence was independent. If structural agreement is used to argue for a mechanism, name the extra physical assumption.
+When a model is compared with data, [check what remained to predict](../references/evidence.md#what-did-the-data-leave-to-predict). In describing the advance, state any calibration that affects the claim and say what the comparison tested beyond the fit and whether the evidence was independent. If structural agreement is used to argue for a mechanism, name the extra physical assumption.
 
 ### Worked example with fictional data and panel labels
 
@@ -74,7 +74,7 @@ flowchart TD
 
 ## Work within the available evidence
 
-Start from the abstract and relevant introduction. When accessible within scope, check the schematic or passage that explains the idea, the decisive result and the method or control most likely to change the verdict. Cite the specific panel, table or passage inspected. If the verdict hinges on a named technique, [trace the measurement](evidence.md#experiment--reconstruct-a-measurement) far enough to explain how its main limitation affects this comparison. For a performance claim, [check what entered the metric](evidence.md#computational-experiments). Reserve a full derivation or panel walkthrough for close reading.
+Start from the abstract and relevant introduction. When accessible within scope, check the schematic or passage that explains the idea, the decisive result and the method or control most likely to change the verdict. Cite the specific panel, table or passage inspected. If the verdict hinges on a named technique, [trace the measurement](../references/evidence.md#experiment--reconstruct-a-measurement) far enough to explain how its main limitation affects this comparison. For a performance claim, [check what entered the metric](../references/evidence.md#computational-experiments). Reserve a full derivation or panel walkthrough for close reading.
 
 With an abstract alone, attribute the reported finding and identify one decisive check. Label any added physical intuition as inference. The stated readout may already rule out a claim, but unseen analyses and unmentioned controls remain unassessed. Never fill a gap in the paper's method from its name.
 

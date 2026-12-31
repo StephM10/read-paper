@@ -8,7 +8,7 @@ Start with the current paper's question and evidence. Which idea would the reade
 
 When there is a genuine match, name the earlier paper or example from its recorded source. Rebuild the useful principle briefly, then show what changes here. If only the general idea transfers, say so. Recheck the current paper independently. Only claim a previous encounter when a record supports it. Defer answer-bearing reminders until after the reader's own design in a spoiler-free exercise.
 
-Use the reader's explanation or application to judge how much to repeat. Seeing a term many times does not establish mastery. When a familiar step breaks down, teach it again from a concrete event, equation or counterexample. Offer a question only if its answer would help choose the next explanation.
+Calibrate each prerequisite separately. Prefer current feedback, a reader-authored explanation or a successful application under comparable conditions. A saved tutor explanation or repeated encounter establishes exposure only. For a demonstrated skill, recall the picture in a sentence if useful and go straight to the new step. If understanding is uncertain, give the shortest bridge that makes the inference work. Reopen a difficulty from a concrete event, equation or counterexample when the reader signals confusion. Adapt the amount of explanation while keeping essential equations and evidence in a full report.
 
 ## Build a working picture of a field
 
@@ -42,7 +42,7 @@ Use this review as a small skill-improvement step. Ask what question would have 
 
 Default to the current conversation. Only an explicit request to enable local learning authorizes initialization. The reader can suspend recall and saving for any task, ask for read-only review or limit what may be retained. Skip all personal access when disabled. Never send notes to a search service, another worker or a shared repository. Only use a personal note in a private lesson for this reader.
 
-The bundled [notes helper](../scripts/notes.py) is the write gateway for one standalone folder. It defaults to `~/Reading Knowledge`. All packages use an optional local `~/.config/read-paper/notes-root.txt` containing one absolute directory path. The path selects the folder. Only a valid marker there enables learning. The opt-in marker enables retrieval and saving useful concept entries across readings. Use Python 3.9+ and resolve the helper relative to the installed skill. These examples assume the skill directory is the working directory.
+The bundled [notes helper](../scripts/notes.py) is the write gateway for one standalone folder. It defaults to `~/Reading Knowledge`. An optional local `~/.config/read-paper/notes-root.txt` supplies one absolute directory path. The path selects the folder. Only a valid marker there enables learning. The opt-in marker enables retrieval and saving useful concept entries across readings. Use Python 3.9+ and resolve the helper relative to the installed skill. These examples assume the skill directory is the working directory.
 
 ```sh
 python scripts/notes.py status

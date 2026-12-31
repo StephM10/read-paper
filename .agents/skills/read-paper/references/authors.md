@@ -2,7 +2,7 @@
 
 Start with a researcher, a lab or the corresponding author of a seed paper. For a profile request, give the **brief profile by default**. Go directly to the **full profile** when the reader requests comprehensive coverage. A specific question about a paper, person or relationship gets a direct answer. Do not ask the reader to pick a format.
 
-Use [discovery](discovery.md) for missing papers and [overview](overview.md) to orient each branch. Use [close reading](close-reading.md) at consequential turns, then preserve the relevant [evidence and argument](artifacts.md) in the profile. Reuse existing readings where available. These are internal choices guided by the question. Keep the requested profile as the deliverable.
+Use [discovery](../components/discovery.md) for missing papers and [overview](../components/overview.md) to orient each branch. Use [targeted reading](../components/close-reading.md#targeted-question) at consequential turns unless a full paper reading was requested, then preserve the relevant [evidence and argument](../components/artifacts.md) in the profile. Reuse existing readings where available. These are internal choices guided by the question. Keep the requested profile as the deliverable.
 
 ## Scientific thinking in both profiles
 
@@ -43,4 +43,4 @@ Deliver the entire requested profile in one response without a preview or approv
 - **Evidence.** Use primary research for scientific claims. Distinguish shared data, reanalysis and independent tests. State which claim a later result supports, narrows or leaves unresolved. Historical influence and evidence for a mechanism are separate judgments.
 - **Connections and coverage.** Source each important link. Distinguish coauthorship, joint correspondence, method or data reuse, explicit intellectual inheritance and parallel interests. Verify mentorship and employment in biographies or institutional records. For recent work, default to the three years before the search date unless the reader specifies a window. State actual coverage briefly and flag consequential gaps. If the record is sparse, identify the missing evidence and omit unsupported claims or questions.
 
-Only add [individual paper overviews](overview.md) when requested. Leave comparisons to the reader's own research, field-wide surveys and ongoing monitoring outside the default profile.
+Only add [individual paper overviews](../components/overview.md) when requested. Leave comparisons to the reader's own research, field-wide surveys and ongoing monitoring outside the default profile.

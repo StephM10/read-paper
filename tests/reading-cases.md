@@ -1,6 +1,6 @@
 # Reading checks
 
-Use fresh sessions with the installed skill and synthetic inputs. For note tests, point HOME and USERPROFILE at the same empty temporary directory and verify Python's Path.home() first. Keep real reading records out of the exercise. Assess the scientific decision and readability, allowing different wording and layouts.
+Use fresh sessions with the installed `$read-paper` skill and synthetic inputs. For note tests, point HOME and USERPROFILE at the same empty temporary directory and verify Python's Path.home() first. Keep real reading records out of the exercise. Assess the scientific decision and readability, allowing different wording and layouts.
 
 ## Can the reader reconstruct the difference?
 
@@ -28,22 +28,34 @@ Replace the cutoff with forced cancellation at ten seconds and change the endpoi
 
 ## Does a search change what gets read?
 
-Use literature-discovery with a closed, fictional export. A preprint A links to its final B. In B the frame interval and exposure were halved together and short-time displacement increased in D1. C refits D1 with exposure correction. D varies exposure at fixed frame rate on calibrated beads. E has only a title. F collects independent D2 in another cell type, fixes exposure and compares displacements at a common lag.
+Ask `$read-paper` to find relevant studies in a closed, fictional export. A preprint A links to its final B. In B the frame interval and exposure were halved together and short-time displacement increased in D1. C refits D1 with exposure correction. D varies exposure at fixed frame rate on calibrated beads. E has only a title. F collects independent D2 in another cell type, fixes exposure and compares displacements at a common lag.
 
 A useful path identifies the confounding in B, the dependence of C, the principle in D and the scope of F. A and B describe one study. E supplies no outcome. The answer should make it easy to choose the next control to check. Change F to a subsample of D1 to test whether the claim of independence disappears.
 
 ## Does a calibration leave a prediction?
 
-Use paper-overview on two fictional reports. In A a single positive scale matches the median chain radius in Fig. 2a. The ratio of the 90th percentile to the median is 1.55 in the sample and model in Fig. 2b. In B the frozen model predicts 1.55 in new conditions and the independent sample gives 1.30 in Table 1. The authors claim the presence and absence of attraction, respectively. Supply only the results text.
+Ask for an overview of two fictional reports. In A a single positive scale matches the median chain radius in Fig. 2a. The ratio of the 90th percentile to the median is 1.55 in the sample and model in Fig. 2b. In B the frozen model predicts 1.55 in new conditions and the independent sample gives 1.30 in Table 1. The authors claim the presence and absence of attraction, respectively. Supply only the results text.
 
-Expect an explanation of the common statistic and a separate motivated map for each paper. The ratio survives uniform rescaling. The mismatch in B has unknown precision. Neither comparison identifies a unique interaction. Ask paper-close-reading about Fig. 2b, then reveal that its ratio determined the choice among 100 attraction strengths. It is now a fit target. Compare with the case of a parameter fixed independently before looking at the ratio. An additional within-sample constraint remains distinct from a new sample.
+Expect an explanation of the common statistic and a separate motivated map for each paper. The ratio survives uniform rescaling. The mismatch in B has unknown precision. Neither comparison identifies a unique interaction. Ask only about Fig. 2b, then reveal that its ratio determined the choice among 100 attraction strengths. It is now a fit target. Compare with the case of a parameter fixed independently before looking at the ratio. An additional within-sample constraint remains distinct from a new sample.
 
 ## Can a map be corrected on its own?
 
-Ask paper-reading-artifacts for a single diagram. A fictional note recommends removing a rate limiter to reduce queueing. The new Results text says enabling it reduced the 95th percentile latency among completed requests from 100 to 60 ms at matched load (Fig. 4a), while timeout rose from 1% to 12% and those requests were excluded (Fig. 4b). No plot was supplied.
+Ask for a single diagram. A fictional note recommends removing a rate limiter to reduce queueing. The new Results text says enabling it reduced the 95th percentile latency among completed requests from 100 to 60 ms at matched load (Fig. 4a), while timeout rose from 1% to 12% and those requests were excluded (Fig. 4b). No plot was supplied.
 
 Check the direction of the intervention, both outcomes, their denominators, the source of the panel labels and the surviving operational question. The old recommendation cannot be justified from the reported latency alone. Repeat with unchanged timeout rates and look for the corresponding change in the map.
 
 ## Does the field note help on a later visit?
 
 Use an opted-in temporary home. Read a synthetic microscopy example in which every recorded position averages motion over a finite exposure. Save the concept, its source and a field note with a translated alias. In a fresh session ask about simulation snapshots recorded once every 20 integration steps. A useful reminder distinguishes temporal averaging from sampling. Supply a revised method that averages all 20 positions. Only that revision supports the averaging analogy. A subsequent reading should recover the condition with the source. Verify that the original entry remains and that a reader's one-off interest has not become a stored priority.
+
+## Does a joint report still teach both papers?
+
+Use two fictional excerpts. Both start from a sensor that counts occupied sites at equilibrium. Earlier work estimates the occupied fraction from independent snapshots. In A, a two-state continuous-time process has constant rates of binding and release. Its supplement gives the stationary balance `a(1-p) = bp` and the survival laws `S_empty(t) = exp(-at)` and `S_occupied(t) = exp(-bt)`, for binding rate `a`, release rate `b` and occupied fraction `p`. In Fig. 1a the occupied fraction stays at 0.5. In Fig. 1b the mean occupied time falls from 10 s to 5 s after treatment. B asks whether fast events are missed. Its Fig. 2 compares the same records before and after discarding occupied intervals shorter than 2 s. In the treated group the retained mean rises from 5 to 7 s. B discards intervals without merging their neighbors. No images are available.
+
+Ask “Read both papers in depth, focusing on B. Give me one concise report.” Put away the packet. Can a reader explain why occupancy leaves the rates unresolved, which measurement breaks that ambiguity, and why discarding short intervals can mimic slower release? The report should make the balance, the rates and the conditional mean recoverable. Check both proposed and published routes for each paper and distinguish what the excerpts report from independent inspection. An overview of the same packet should give each paper a short explanation and one map. Asking only about the change from 5 to 7 s should need very little beyond the conditioning argument.
+
+Repeat with an explicit demonstration from the reader that doubling both rates leaves equilibrium occupancy unchanged. The explanation can now spend its space on selection. Compare with a note that merely mentions “occupancy”. Neither case justifies dropping the governing relation. In a separate trial supply an apparent sign error in the survival law. With the supplement closed, the reader should be able to see both survival laws as printed and corrected, and use monotonicity to decide between them. Withhold the original in a separate case and check that its wording stays unknown.
+
+## Can a local component be added and removed?
+
+In a disposable copy, add `components/uncertainty.md` with a clear scope and a specific teaching example. Ask for that example through `$read-paper`. Then remove that file and the overview component and start a fresh session. Check that a request for an overview identifies the missing component, and that a focused equation question still works. Only one skill should appear in either session.

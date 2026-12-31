@@ -2,20 +2,20 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Read Paper is a set of [Agent Skills](https://agentskills.io/specification) for reading scientific papers. Start with a question, a paper, a difficult figure or an old note. Use `read-paper` for general requests, switching tasks and researcher profiles.
+Read Paper is one [Agent Skill](https://agentskills.io/specification) for scientific reading. Install and invoke `$read-paper`. Give it a question, paper, figure or old note. It chooses the relevant parts of the bundled workflow.
 
 **If this paper had never appeared, what would the evidence available at the time have led you to try?** You can use the exercise with a paper you already know. Each design choice needs a justification that stands on its own.
 
-## Four skills you can use separately
+## One skill with four built-in components
 
-| Entry point | Example request | What you get |
+| Internal component | Ask `$read-paper` | What you get |
 | --- | --- | --- |
-| [`$literature-discovery`](.agents/skills/literature-discovery/SKILL.md) | Could exposure time explain the apparent change in motion? Find studies worth reading. | A reading path, what to check, which sources share data and where the search stopped. |
-| [`$paper-overview`](.agents/skills/paper-overview/SKILL.md) | These papers share a model. What did each one add? | The shared physical picture, then a short paragraph and argument map for each paper. |
-| [`$paper-close-reading`](.agents/skills/paper-close-reading/SKILL.md) | Can the comparison in Fig. 2b test the mechanism after calibration? | A focused derivation or evidence check. A full lesson also reconstructs the design and works through the figures. |
-| [`$paper-reading-artifacts`](.agents/skills/paper-reading-artifacts/SKILL.md) | Revise this diagram after the new control. | A corrected map, note or contribution with the result, evidence location and remaining limit. |
+| [Discovery](.agents/skills/read-paper/components/discovery.md) | Could exposure time explain the apparent increase in motion? Find studies worth reading. | A reading path, what to check, which sources share data and where the search stopped. |
+| [Overview](.agents/skills/read-paper/components/overview.md) | These papers share a model. What did each one add? | The shared physical picture, then a short paragraph and argument map for each paper. |
+| [Close reading](.agents/skills/read-paper/components/close-reading.md) | Read both papers in depth, focusing on calibration. Write one report. | A full reconstruction of the question, evidence and designs for each paper, with shared background taught once. |
+| [Notes and maps](.agents/skills/read-paper/components/artifacts.md) | Revise this diagram after the new control. | An updated map, note or finding with its evidence location and the limits of the conclusion. |
 
-Each skill works alone. Discovery may lead straight to a close reading. An existing note can go directly to a map. A researcher profile draws on the same four operations. Field-wide literature review remains a design goal. See [design sources and a worked example](docs/reading-design.md).
+A paper alone gets an overview. Asking only “What did Fig. 2b test after calibration?” gets a focused answer. A full reading keeps its depth when you specify a focus, a batch or an output format. Researcher profiles reuse these components. Field-wide literature review remains a design goal. See [design sources and a worked example](docs/reading-design.md).
 
 ## Install
 
@@ -27,10 +27,10 @@ For a fresh install, run these commands from the project root with Git and Node.
 
 ```sh
 git clone --branch dev/reading-v2 --single-branch --depth 1 https://github.com/StephM10/read-paper.git read-paper-dev
-npx skills@1.13.0 add ./read-paper-dev --skill read-paper literature-discovery paper-overview paper-close-reading paper-reading-artifacts -a codex -p --copy
+npx skills@1.13.0 add ./read-paper-dev --skill read-paper -a codex -p --copy
 ```
 
-Keep just the desired name after `--skill` to install one entry. The original `read-paper` package still contains the full set of reading guides. All tools in the table share `.agents/skills/` at the project level. One copy serves every tool that reads this directory. The last column shows where the CLI installs personal skills with `-g`.
+This installs the entire `read-paper/` folder, including all four components. The tools below share `.agents/skills/` at the project level. The last column shows where the CLI installs personal skills with `-g`.
 
 | Tool and documentation | `-a` | Personal directory |
 | --- | --- | --- |
@@ -47,18 +47,20 @@ Keep just the desired name after `--skill` to install one entry. The original `r
 
 ### Without Node.js
 
-[Download the ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) and extract it. Copy each desired folder from [the skills directory](.agents/skills) into your project's `.agents/skills/` or a personal directory above. If `.agents` is hidden, enable hidden files in your file manager. Keep `SKILL.md`, `references/`, `agents/`, `scripts/` and `LICENSE` together.
+[Download the ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) and extract it. Copy the entire [read-paper folder](.agents/skills/read-paper) into your project’s `.agents/skills/` or a personal directory above. If `.agents` is hidden, enable hidden files in your file manager. Keep `components/`, `references/`, `agents/`, `scripts/` and the license together.
 
 - **[Cline](https://docs.cline.bot/customization/skills)** uses `.cline/skills/` for the project or `~/.cline/skills/` for personal use. For a project installation, the resulting file is `.cline/skills/read-paper/SKILL.md`.
 - **Codex** also accepts this request in chat.
 
 ```text
-$skill-installer From StephM10/read-paper at ref dev/reading-v2, install read-paper, literature-discovery, paper-overview, paper-close-reading and paper-reading-artifacts under .agents/skills/.
+$skill-installer From StephM10/read-paper at ref dev/reading-v2, install the complete .agents/skills/read-paper directory.
 ```
 
 Claude Code is outside the supported installation targets. For a chat without skill discovery, paste the [standalone prompt](System_Prompt.txt) and attach the paper. It covers the reading tasks in a shorter form.
 
 **Check the installation.** Start a new session in the project and ask `Use read-paper to explain how an overview differs from a close reading.` If the skill is missing, check that `read-paper/SKILL.md` sits directly under the chosen skills directory.
+
+Upgrading an older development install? Back up local edits. Move the separately installed `literature-discovery`, `paper-overview`, `paper-close-reading` and `paper-reading-artifacts` folders outside the directories your tool scans for skills. Update `read-paper` and start a new session. Your local note store and path settings carry over.
 
 ## Try it
 
@@ -79,7 +81,7 @@ Ask a research question, attach a paper, provide a title, DOI, URL or excerpt, o
 
 Try *We used this method before. Remind me what the instrument actually measures and which assumption changes here.* An earlier paper can suggest a check. Each new result still needs its own evidence. The skill presents the connection where it helps the explanation.
 
-By default, notes stay in the conversation. To enable local learning, ask the installed skill to **enable local concept notes in Reading Knowledge**. Alternatively, run the following once from any installed skill in this set. All five entry points share the same local store.
+By default, notes stay in the conversation. To enable local learning, ask `$read-paper` to **enable local concept notes in Reading Knowledge**. Alternatively, run the following once from the installed `read-paper/` directory.
 
 ```sh
 python scripts/notes.py init
@@ -87,7 +89,7 @@ python scripts/notes.py init
 
 The default folder is `~/Reading Knowledge`. Open it as an Obsidian vault or browse the Markdown files directly. Use an empty folder on first setup. Keep it outside repositories and sync services if you want local-only storage. The helper works locally. Excerpts used in a lesson enter the active agent's context.
 
-**Choosing another folder.** All entry points read one optional local file, `~/.config/read-paper/notes-root.txt`. Put the absolute folder path on one line, without quotes. The note store needs its own opt-in marker. To relocate it, stop edits, check for unfinished writes, move the entire folder including hidden files, and update the local path. Run `python scripts/notes.py status` from an installed skill and confirm a known note with `read`. Keep the path file private.
+**Choosing another folder.** The skill reads one optional local file, `~/.config/read-paper/notes-root.txt`. Put the absolute folder path on one line, without quotes. The note store needs its own opt-in marker. To relocate it, stop edits, check for unfinished writes, move the entire folder including hidden files, and update the local path. Run `python scripts/notes.py status` from an installed skill and confirm a known note with `read`. Keep the path file private.
 
 With file access, the skill looks up relevant concepts by name, [alias](https://obsidian.md/help/aliases) or underlying idea. It saves useful explanations and sources, appends dated corrections and tests the lesson of a correction against a new case. It leaves shared skill changes for separate review. Ask *Use my notes without saving* or *Skip personal notes for this reading* at any time. A chat without file access can still use notes you provide.
 
@@ -124,6 +126,8 @@ flowchart TD
 3. **Discussion.** Sketch an interpretation from the results before comparing it with the published discussion. Map B ties the paper's route to specific panels and equations.
 4. **Comparison.** Judge the two designs on what they could distinguish, their assumptions and their feasibility. Use difficulties from the dialogue to improve the next lesson.
 
+Each full reading includes the equations that express the physical picture or support a decisive inference. Essential material from supplements appears where it is needed. A familiar idea may take a sentence. A new assumption or difficult inference gets room. The report should teach the argument even with the paper, supplements and demos closed.
+
 The notes distinguish reported claims, independently checked literature, inferences and open hypotheses. The full workflow starts in [SKILL.md](.agents/skills/read-paper/SKILL.md).
 
 ## A first-principles design example
@@ -148,9 +152,11 @@ Ask for the **full profile** to get the career timeline, research tree, branch m
 
 [One set of readings, two questions](docs/synthesis-pilot.md) shows how a research trajectory and a proposed field review can draw different conclusions from a common set of sources.
 
-## Maintaining the packages
+## Customize and verify the installation
 
-Edit shared instructions, guides and the local helper in [read-paper](.agents/skills/read-paper). Task-specific entry text lives in [the export script](tools/sync_skills.py). Run `python tools/sync_skills.py` after editing, then `python tools/sync_skills.py --check` and `python -m unittest discover -s tests`. Review the generated files and check the [behavioral cases](tests/reading-cases.md). Installation requires no build step.
+Add or remove Markdown files in the installed [`read-paper/components/`](.agents/skills/read-paper/components) directory. Give each a descriptive filename and an opening sentence that states when to use it. For example, add `uncertainty.md`, start with `Use when the reader asks how uncertainty propagates.` and describe how to teach it. Ask `$read-paper` as usual. Keep a single top-level `SKILL.md`. No registration or build is required. Removing a component disables work that depends on it. Other tasks remain available. Back up custom files before upgrading.
+
+Run `python -m unittest discover -s tests` at the repository root to check the default bundle and notes helper. Use the [reading cases](tests/reading-cases.md) to evaluate what the reader actually learns.
 
 ## Acknowledgment
 

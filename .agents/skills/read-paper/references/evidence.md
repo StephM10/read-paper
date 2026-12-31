@@ -2,7 +2,7 @@
 
 ## Follow the dependencies between questions
 
-After Map A, explain the intuition behind the authors' approach. Turn each major claim into a question. Read in the order in which one answer makes the next question possible. Introduce a method when the reader first needs it. A single argument can span several figures or combine theory, simulation and experiment.
+Explain the intuition behind the authors' approach where the question first requires it. Turn each major claim into a question. Read in the order in which one answer makes the next question possible. Introduce a method when the reader first needs it. A single argument can span several figures or combine theory, simulation and experiment.
 
 For a complete reading, inventory the main, extended and accessible supplementary figures and their panels. Include tables and results reported only in prose when they affect the conclusion. For a figure-free paper, use the indispensable propositions, equations and limiting cases as anchors.
 
@@ -15,15 +15,27 @@ Teach each group of results as a connected explanation.
 
 In guided mode, stop at a natural scientific decision. Keep track of completed panels and the next question. Return to the original argument after a detour. At the end, account for every panel by identifier, grouping panels only when their roles match. A caption alone supports a report of the authors' description. Identify inaccessible images, movies and supplementary controls, and state the implications of each material gap.
 
+## Make the argument readable without the source
+
+Start with the system and what can be observed. For a model, explain which feature of the real object each variable represents, what justifies an interaction or constraint and which observations would change if it were removed. For a measurement, connect the signal to the target. Carry that picture into the signs, scales and limits of the result.
+
+Use a toy model, analogy or counterexample only to resolve a specific difficulty. First explain what varies in the original system, how it is represented and which inference is difficult. Map the simplified variables to the real ones, justify why the mechanism survives the reduction and say what it discards. Bring the conclusion back to the original observable and identify where the correspondence ends.
+
+Write out every relation that carries a physical picture or an indispensable inference, even when its algebra is elementary. Put it at the point of use, with the verified source location. Bring in essential supplementary equations, definitions, controls and conditions there. If two terms encode different physical effects, retain both in the equation even when one effect is familiar. A source locator supports verification. The equation and explanation should let the reader reconstruct the argument with the paper closed.
+
+Define symbols, conventions, units or dimensionless scales and conditions as needed. Show the intermediate step where a sign, approximation, constraint or interpretation enters. Explain why it helps and compress routine algebra. Distinguish definitions, exact identities, model assumptions, approximations, empirical fits and your own derivations.
+
+For a suspected formula error, write the relation as printed and the proposed relation together in matching notation, including both sides and any evaluation point. Aligned equations can share common terms. A comment about a changed sign beside a corrected formula leaves the reader to reconstruct the source. Check conventions and show the calculation, limit or dimensional test that decides between them. Leave an unresolved discrepancy open if the original cannot be checked.
+
 ## Theory · Connect two physical pictures through mathematics
 
-**Picture the model.** Start with a concrete configuration or process. Name the degrees of freedom, interactions, constraints, symmetries and conserved quantities. Explain driving and dissipation where relevant. Which scales or processes have been discarded? Identify initial or boundary conditions, control parameters and observables. Predict a direction or a limit before solving.
+**Picture the model.** Use a concrete configuration or process to identify the relevant degrees of freedom, symmetries, driving, dissipation and conserved quantities. Which scales or processes have been discarded? Use the initial or boundary conditions and control parameters to predict a direction or limit before solving.
 
 **Reconstruct a consequential choice.** When two explanations use the same vocabulary, write the rule for one event or time step in common notation. Locate it in each primary source. Specify where the input acts, how it is generated, what responds and which balance holds at that scale. Distinguish the authors' intent, the equation, the algorithm actually documented and any later adjustment. A simulation control that removes a collective motion answers a different question from a local cancellation in the equations.
 
 Try the smallest case where the rules part company. Which term vanishes in a symmetric configuration? Which fluctuates around zero? Hold other ingredients fixed when deriving a consequence. Check whether the published comparison did so. Give the reader a discriminating observable and a way the test could fail. If both papers implement the same rule, trace any discrepancy through sampling or analysis. Apply this comparison only when it helps explain the scientific question.
 
-**Derive the connection.** Start at the governing equation, energy, stochastic rule or symmetry. Translate each term into a physical process and track signs and units. Show the intermediate steps that carry the conclusion. Explain why a transformation helps and which identity, closure, approximation or boundary condition justifies it. Identify the small parameter or regime when one is needed. Distinguish definitions, exact statements, approximations, fits and steps supplied by the tutor.
+**Derive the connection.** Start at the governing equation, energy, stochastic rule or symmetry. Translate terms into physical processes. Identify what obstructs a direct solution, how a transformation or approximation resolves it and what controls the approximation. Trace its cost to the predicted observable.
 
 **Picture the result.** Explain how the dominant balance changes as a parameter varies. Derive the characteristic scale from competing terms or an appropriate limit. Relate an equation to a specific feature of a curve, phase boundary or configuration. Check dimensions, signs and at least one informative limit where applicable. Say what follows within the model and which observation would test its relevance in the physical system.
 
@@ -92,4 +104,4 @@ This is a constructed one-dimensional example of mean squared displacement (MSD)
 
 **Numerics.** Euler–Maruyama with step \(h\) has a one-step multiplier \(a=1-h/\tau\). Stationarity requires \(V=a^2V+2Dh\), giving \(V=D\tau/(1-h/(2\tau))\) for \(0<h<2\tau\). A stable integrator can therefore overestimate the plateau. Halve the integration step while holding the physical observation interval fixed to test this effect.
 
-Return the supported result and its conditions to the question that brought you here.
+Carry the supported result and its conditions into the next scientific question.

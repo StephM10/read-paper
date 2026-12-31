@@ -46,7 +46,9 @@ If the reader wants to pursue the issue, choose the next step to match the quest
 
 ## Deliver the notes and improve the lesson
 
-Produce one self-contained note. Open with the version, material inspected, central answer and paired maps. Reconstruct the Introduction, the question-driven methods and results, the Discussion and the comparison of designs. In the panel index, give each group's role, inspection status and the claim it can sustain. Reconcile conflicting panels or state the unresolved disagreement. Carry each correction into the relevant passage while preserving the original prediction.
+Make the report itself the lesson. Include the version and material inspected. Place the answer and paired maps where they help the reader navigate. A reader revisiting the paper may want them first. Account for panel groups in the explanation or a compact index, preserving their roles, inspection status and limits. Reconcile conflicting panels or explain the disagreement. Carry corrections into the relevant passage while preserving the original prediction.
+
+Before delivery, mentally hide the authors' solution. Can the reader motivate the question and derive a plausible design? Close the paper and supplements and remove every optional demo. Can the reader still explain what the variables mean, recover the decisive reasoning and judge the evidence for what changed and what remains open? Repair any missing link in the report. Cut passages whose removal costs no understanding, evidence or reasoning. Keep this check private.
 
 At the end of each full reading, review the exchange for one concrete teaching improvement. Identify what confused the reader, what explanation helped, and how to test transfer on another example. Apply it to the current notes. A one-pass lesson can reveal a gap in the explanation, but reader understanding requires evidence from the reader.
 

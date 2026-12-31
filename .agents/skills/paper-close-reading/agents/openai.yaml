@@ -1,4 +1,0 @@
-interface:
-  display_name: "Paper Close Reading"
-  short_description: "Work through a paper or test one figure, method or derivation"
-  default_prompt: "Use $paper-close-reading to help me reconstruct the research design before we examine the figures and assess the conclusions."

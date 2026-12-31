@@ -26,7 +26,7 @@ Ask what would be lost if a candidate disappeared. Retain the work that opens a 
 
 When a label covers different mechanisms, search for the operation and the constraint behind each one. Retain a study whose equation, implementation or control would settle the difference. Name the decisive item to open and leave missing details unresolved.
 
-Recommend an **overview** to establish the contribution and physical picture. Recommend **targeted close reading** when a derivation, control, calibration, measurement limit or data split could change the verdict. Reserve a **full close reading** for a paper whose argument or design the reader needs to reconstruct. Select depth by scientific need, separately from access and answer length.
+Keep any reading depth the reader specified. When they ask for a recommendation, suggest an **overview** for the contribution and physical picture, a **targeted reading** for a disputed inference or a **full close reading** to reconstruct the study. Choose by scientific need, separately from access and answer length.
 
 For direct use, open with the question, then give a short reading path with verified links, the purpose of each choice and the next check. Close with the search date, actual sources, consequential gaps and why the search stopped. Preserve exact queries, filters, seeds and inclusion decisions when reproducibility is requested. Describe exploratory coverage honestly. Avoid declaring a systematic review from an exploratory search.
 

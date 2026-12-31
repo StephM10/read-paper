@@ -1,6 +1,6 @@
 # Paper reading artifacts
 
-Turn a reading into something the reader can reopen, teach from or reuse in a larger question. Start with the supplied paper, excerpts, dialogue or existing notes. Respect the requested scope. If the reader asks only for a diagram, a corrected paragraph or a comparison, provide that piece.
+Turn a reading into something the reader can reopen, teach from or reuse in a larger question. Start with the supplied paper, excerpts, dialogue or existing notes. Preserve the scope of the reading. For a full report, use the [synthesis guide](../references/synthesis.md#deliver-the-notes-and-improve-the-lesson) and retain the two maps and the reasoning they summarize. When exporting an overview, keep its per-paper paragraph and map. If the reader asks only for a diagram, a corrected paragraph or a comparison, provide that piece.
 
 ## Recover the evidence before composing
 
@@ -10,7 +10,7 @@ For each consequential statement, can a reader locate the support and tell whose
 
 ## Choose the form that answers the request
 
-**Reading note.** Write for the reader returning after several months. Start with the puzzle and explain the unfamiliar step once. Show what the intervention, calculation or model changed relative to a meaningful comparison. Connect the outcome to what can now be concluded. Recover the physical picture from the actual operation, signal or governing relation. Keep calculations that explain a decision. Match the requested length. Use connected prose, with a diagram for a standalone paper note.
+**Standalone note from existing material.** Write for the reader returning after several months. Start with the puzzle and explain the unfamiliar step once. Show what the intervention, calculation or model changed relative to a meaningful comparison. Connect the outcome to what can now be concluded. Recover the physical picture from the actual operation, signal or governing relation. Keep calculations that explain a decision. Match the requested length. Use connected prose, with a diagram for a standalone paper note.
 
 **Argument map.** Open with the motivating gap. Show the assumption or constraint that leads to the test, then put the finding beside its source location. Join branches only where they support a common inference. Preserve the condition that would change the answer. Use separate arrows for a proposed extension. When the reading includes a proposed design (Map A), align the published route (Map B) to the same decision and preserve the original prediction. If no original design exists, label any later reconstruction. Do not fabricate an earlier choice.
 

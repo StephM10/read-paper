@@ -1,16 +1,20 @@
 # From a scientific question to reusable evidence
 
-A reader may need a source, an explanation, a test of an inference or a record of what changed. Each task can start on its own. The same research question and evidence must survive the transition. A researcher profile uses the parts needed to explain a line of work. A future field review can use the same parts to compare explanations across groups.
+[Read Paper](../.agents/skills/read-paper/SKILL.md) is the only entry point. Four [bundled components](../.agents/skills/read-paper/components) handle discovery, overview, close reading and reuse. A reading sets the scientific scope. A map or report carries that scope into the final presentation. A researcher profile uses the parts needed to explain a line of work. A future field review can use the same parts to compare explanations across groups.
 
 ```mermaid
 flowchart TD
-    Q["What would distinguish the explanations?"] --> S["Literature discovery<br/>Which study contains the test?"]
+    R["read-paper<br/>What does the reader want to understand?"] -->|Find sources| S["Literature discovery<br/>Which study contains the test?"]
+    R -->|Supplied paper| O
+    R -->|In depth or specific question| C
+    R -->|Existing reading| A
     S --> O["Paper overview<br/>What did this paper change?"]
     S --> C["Paper close reading<br/>Does the test work?"]
-    O -->|A key inference needs checking| C
+    C -->|Full reading per paper| D["Research design → Evidence → Synthesis"]
     O --> A["Paper reading artifacts<br/>What result and limit should survive reuse?"]
-    C --> A
-    N["Relevant field or concept note<br/>Which earlier idea might transfer?"] -.-> Q
+    C -->|Focused answer| A
+    D --> A
+    N["Relevant field or concept note<br/>Which earlier idea might transfer?"] -.-> R
     A -.->|Add a sourced change when learning is enabled| N
 ```
 
