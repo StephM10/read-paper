@@ -18,7 +18,7 @@ Use the same question and comparable decision points for both maps. Preserve the
 
 Reconnect B to the discriminating observation derived in A. Did the reported measurement actually resolve it? Keep the result and the control that changes its interpretation together. If reversing that result leaves the answer unchanged, revisit the link. An elegant reconstruction can still ask a different question from the experiment.
 
-If a proposal was inspired by a result, show that dependency explicitly. When no initial proposal exists, a fresh first-principles exercise is still useful. Do not attribute a newly generated proposal to an earlier conversation. In an overview, use the individual argument map from [Overview](overview.md) as B, bounded by the material read.
+If a proposal was inspired by a result, show that dependency explicitly. When no initial proposal exists, a fresh first-principles exercise is still useful. Do not attribute a newly generated proposal to an earlier conversation. In an overview, use the individual overview map as B, bounded by the material read.
 
 For an interactive recall exercise, offer three stages. Show the background and one design problem, then A, then both maps with the decisive differences. Hide answer-bearing titles until the reveal if requested. Align choices side by side when space permits. Use successive turns if interactive display is unavailable.
 

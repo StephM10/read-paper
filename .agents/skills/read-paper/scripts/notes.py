@@ -1,4 +1,4 @@
-"""Local, opt-in Markdown notes for Read Paper. Python 3.9+, standard library."""
+"""Local concept and field notes for Read Paper. Python 3.9+, standard library."""
 import argparse
 from datetime import date
 from hashlib import sha256
@@ -100,7 +100,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("init")
-    commands.add_parser("find").add_argument("terms", nargs="+")
+    find = commands.add_parser("find")
+    find.add_argument("--fields", action="store_true", help="Search only Field - <name> notes")
+    find.add_argument("terms", nargs="+")
     for command in ("read", "new", "append"):
         sub = commands.add_parser(command)
         sub.add_argument("title")
@@ -118,7 +120,7 @@ def main():
             raise ValueError("Supply a concept, synonym or mechanism.")
         matches = []
         for path in sorted(ROOT.glob("*.md")):
-            if path.name.startswith("."):
+            if path.name.startswith(".") or (args.fields and not path.stem.casefold().startswith("field - ")):
                 continue
             check_path(path)
             text = path.stem + "\n" + path.read_text(encoding="utf-8-sig")

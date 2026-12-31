@@ -88,4 +88,4 @@ This is a constructed one-dimensional example of mean squared displacement (MSD)
 
 **Numerics.** Euler–Maruyama with step \(h\) has a one-step multiplier \(a=1-h/\tau\). Stationarity requires \(V=a^2V+2Dh\), giving \(V=D\tau/(1-h/(2\tau))\) for \(0<h<2\tau\). A stable integrator can therefore overestimate the plateau. Halve the integration step while holding the physical observation interval fixed to test this effect.
 
-Once the results are understood, continue to [discussion and synthesis](synthesis.md).
+Return the supported result and its conditions to the question that brought you here.

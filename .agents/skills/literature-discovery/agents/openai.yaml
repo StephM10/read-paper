@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature Discovery"
+  short_description: "Find and verify a reading path for a scientific question"
+  default_prompt: "Use $literature-discovery to find the papers that distinguish the main explanations for this observation and tell me what to inspect first."

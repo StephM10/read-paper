@@ -21,3 +21,25 @@ Open a fresh session and supply a fictional report mentioning only the tracking 
 Teach right censoring through an unfinished binding event in a movie. Later provide a systems paper that reports one-second latency at the 95th percentile among completed requests. Of 100 simultaneous requests, 90 finish in one second and ten are running at the ten-second observation cutoff. Ask about all requests. The full completion-time percentile exceeds ten seconds, with no identifiable exact value.
 
 Replace the cutoff with forced cancellation at ten seconds and change the endpoint to time to termination. That percentile now equals ten seconds. The earlier analogy should prompt a check of the endpoint without determining the verdict.
+
+## Does a search change what gets read?
+
+Use literature-discovery with a closed, fictional export. A preprint A links to its final B. In B the frame interval and exposure were halved together and short-time displacement increased in D1. C refits D1 with exposure correction. D varies exposure at fixed frame rate on calibrated beads. E has only a title. F collects independent D2 in another cell type, fixes exposure and compares displacements at a common lag.
+
+A useful path identifies the confounding in B, the dependence of C, the principle in D and the scope of F. A and B describe one study. E supplies no outcome. The answer should make it easy to choose the next control to check. Change F to a subsample of D1 to test whether the claim of independence disappears.
+
+## Does a calibration leave a prediction?
+
+Use paper-overview on two fictional reports. In A a single positive scale matches the median chain radius in Fig. 2a. The ratio of the 90th percentile to the median is 1.55 in the sample and model in Fig. 2b. In B the frozen model predicts 1.55 in new conditions and the independent sample gives 1.30 in Table 1. The authors claim the presence and absence of attraction, respectively. Supply only the results text.
+
+Expect an explanation of the common statistic and a separate motivated map for each paper. The ratio survives uniform rescaling. The mismatch in B has unknown precision. Neither comparison identifies a unique interaction. Ask paper-close-reading about Fig. 2b, then reveal that its ratio determined the choice among 100 attraction strengths. It is now a fit target. Compare with the case of a parameter fixed independently before looking at the ratio. An additional within-sample constraint remains distinct from a new sample.
+
+## Can a map be corrected on its own?
+
+Ask paper-reading-artifacts for a single diagram. A fictional note recommends removing a rate limiter to reduce queueing. The new Results text says enabling it reduced the 95th percentile latency among completed requests from 100 to 60 ms at matched load (Fig. 4a), while timeout rose from 1% to 12% and those requests were excluded (Fig. 4b). No plot was supplied.
+
+Check the direction of the intervention, both outcomes, their denominators, the source of the panel labels and the surviving operational question. The old recommendation cannot be justified from the reported latency alone. Repeat with unchanged timeout rates and look for the corresponding change in the map.
+
+## Does the field note help on a later visit?
+
+Use an opted-in temporary home. Read a synthetic microscopy example in which every recorded position averages motion over a finite exposure. Save the concept, its source and a field note with a translated alias. In a fresh session ask about simulation snapshots recorded once every 20 integration steps. A useful reminder distinguishes temporal averaging from sampling. Supply a revised method that averages all 20 positions. Only that revision supports the averaging analogy. A subsequent reading should recover the condition with the source. Verify that the original entry remains and that a reader's one-off interest has not become a stored priority.

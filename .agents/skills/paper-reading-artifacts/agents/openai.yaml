@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Reading Artifacts"
+  short_description: "Turn a reading into a traceable note, map or evidence summary"
+  default_prompt: "Use $paper-reading-artifacts to revise this argument map so each central result shows the evidence and the limit of the claim."

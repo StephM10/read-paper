@@ -78,6 +78,22 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(lock.read_text(encoding="utf-8"), "another task")
         self.assertFalse((self.folder / "Another.md").exists())
 
+    def test_field_recall_across_languages_and_new_context(self):
+        self.cli("init")
+        title = "Field - Microrheology"
+        alias = "\u5fae\u6d41\u53d8\u5b66"
+        self.cli("new", "Exposure", body="Tracer mobility in microrheology.")
+        self.cli("new", "Reading focus", body="Microrheology in a fictional lesson.")
+        self.cli("new", title, "--alias", alias, body="Synthetic A. Follow tracer mobility.")
+        self.assertEqual(json.loads(self.cli("find", "--fields", alias)), [title])
+        self.assertEqual(json.loads(self.cli("find", "--fields", "MICRORHEOLOGY")), [title])
+        token = self.cli("read", title).splitlines()[0].split()[1]
+        self.cli("append", title, token, body="Synthetic B. Check [[Exposure]] before comparing.")
+        self.assertEqual(json.loads(self.cli("find", "--fields", "exposure")), [title])
+        self.assertEqual(json.loads(self.cli("find", "--fields", "no such concept")), [])
+        self.assertEqual(set(json.loads(self.cli("find", "tracer mobility"))), {"Exposure", title})
+        self.assertIn("Synthetic A", self.cli("read", title))
+
     def test_managed_folder(self):
         self.cli("init")
         (self.folder / "AGENTS.md").touch()

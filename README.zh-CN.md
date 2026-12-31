@@ -2,13 +2,24 @@
 
 [English](README.md) · **简体中文**
 
-Read Paper 是一套陪你读科研论文的 [Agent Skill](https://agentskills.io/specification)。它面向物理、生物和模拟研究，提供批量概述、引导式精读和研究者档案三种模式。
+Read Paper 是一组陪你读科研论文的 [Agent Skills](https://agentskills.io/specification)。可以从科学问题、论文、一张难懂的图或旧笔记开始。直接使用 `read-paper` 可以自动选择读法、切换任务，或生成研究者档案。
 
 **假如这篇论文从未发表，只凭当时已有的证据，你会先做什么？** 即使已经读过论文，也可以试着重建研究思路。每一步设计都要从当时的问题和约束中找到依据。
 
+## 四个可以单独使用的 Skill
+
+| 入口 | 示例请求 | 阅读产物 |
+| --- | --- | --- |
+| [文献发现（Literature Discovery）](.agents/skills/literature-discovery/SKILL.md) | `$literature-discovery 曝光时间会不会造成运动变快的假象？帮我选文献。` | 说明先读哪篇、查哪一步、哪些论文共用数据，以及检索范围。 |
+| [概述（Paper Overview）](.agents/skills/paper-overview/SKILL.md) | `$paper-overview 这几篇沿用同一个模型，各自推进了什么？` | 先讲共同的物理图像，再给每篇一段笔记和一张论证图。 |
+| [精读（Paper Close Reading）](.agents/skills/paper-close-reading/SKILL.md) | `$paper-close-reading 标定以后，图 2b 还检验了什么？` | 可以只追一处推导或证据。完整精读还会重建研究设计，逐图核对。 |
+| [阅读成果整理（Paper Reading Artifacts）](.agents/skills/paper-reading-artifacts/SKILL.md) | `$paper-reading-artifacts 补了这个对照以后，帮我修正原来的图。` | 按需更新一张图、一段笔记或一条贡献，保留结果、出处和结论边界。 |
+
+四个入口可以自由组合。找到论文后可直接精读一张图，已有笔记也可直接整理。研究者档案会按需调用相同的阅读方法。领域文献综述仍在规划中。详见[调研依据与跨领域实例](docs/reading-design.md)。
+
 ## 安装
 
-本页对应 **dev/reading-v2** 开发分支。稳定版见 [main](https://github.com/StephM10/read-paper/tree/main)。常规阅读无需 Python，可选的本地概念笔记功能需要 Python 3.9 或更高版本。
+本页对应 **dev/reading-v2** 开发分支。稳定版见 [main](https://github.com/StephM10/read-paper/tree/main)。常规阅读无需 Python，可选的本地概念和领域笔记功能需要 Python 3.9 或更高版本。
 
 ### 使用 [Skills CLI](https://github.com/vercel-labs/skills)
 
@@ -16,10 +27,10 @@ Read Paper 是一套陪你读科研论文的 [Agent Skill](https://agentskills.i
 
 ```sh
 git clone --branch dev/reading-v2 --single-branch --depth 1 https://github.com/StephM10/read-paper.git read-paper-dev
-npx skills@1.13.0 add ./read-paper-dev --skill read-paper -a codex -p --copy
+npx skills@1.13.0 add ./read-paper-dev --skill read-paper literature-discovery paper-overview paper-close-reading paper-reading-artifacts -a codex -p --copy
 ```
 
-下表中的工具共用项目目录 `.agents/skills/read-paper/`。同一个项目只需安装一次，读取该目录的工具都能发现这份 Skill。最后一列是使用 `-g` 时 CLI 写入的个人目录。
+只想安装一个入口时，在 `--skill` 后保留所需的名称即可。原来的 `read-paper` 仍内含完整的阅读指南。下表中的工具共用项目目录 `.agents/skills/`。同一个项目只需安装一次，读取该目录的工具都能发现这份 Skill。最后一列是使用 `-g` 时 CLI 写入的个人目录。
 
 | 工具与官方文档 | `-a` | 个人目录 |
 | --- | --- | --- |
@@ -36,22 +47,22 @@ npx skills@1.13.0 add ./read-paper-dev --skill read-paper -a codex -p --copy
 
 ### 无需 Node.js 的安装方式
 
-[下载 ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) 并解压。将整个 [read-paper 文件夹](.agents/skills/read-paper) 复制到项目的 `.agents/skills/` 或上表中的个人目录。若看不到 `.agents`，请开启隐藏文件显示。保留文件夹中的 `SKILL.md`、`references/`、`agents/`、`scripts/` 和 `LICENSE`。
+[下载 ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) 并解压。从 [Skill 目录](.agents/skills)中选出需要的文件夹，完整复制到项目的 `.agents/skills/` 或上表中的个人目录。若看不到 `.agents`，请开启隐藏文件显示。保留文件夹中的 `SKILL.md`、`references/`、`agents/`、`scripts/` 和 `LICENSE`。
 
 - **[Cline](https://docs.cline.bot/customization/skills)** 的项目目录为 `.cline/skills/`，个人目录为 `~/.cline/skills/`。将文件夹复制到其中一个目录下，项目安装后的入口应为 `.cline/skills/read-paper/SKILL.md`。
 - **Codex** 也可以直接在对话中执行以下安装请求。
 
 ```text
-$skill-installer Install .agents/skills/read-paper from StephM10/read-paper at ref dev/reading-v2.
+$skill-installer From StephM10/read-paper at ref dev/reading-v2, install read-paper, literature-discovery, paper-overview, paper-close-reading and paper-reading-artifacts under .agents/skills/.
 ```
 
-本项目不提供 Claude Code 的安装支持。若聊天工具无法加载 Skill，可粘贴[独立提示词](System_Prompt.txt)并附上论文，使用三种模式的精简流程。
+本项目不提供 Claude Code 的安装支持。若聊天工具无法加载 Skill，可粘贴[独立提示词](System_Prompt.txt)并附上论文，使用精简流程。
 
 **验证安装**　在项目中开启新会话，输入 `用 read-paper 说明概述和精读分别会给出什么。` 若工具找不到 Skill，请检查所选的安装目录下是否直接包含 `read-paper/SKILL.md`。
 
 ## 试一试
 
-上传论文，提供标题、DOI、链接、节选，或直接说出研究者或课题组的名字。在工具中选中 `read-paper`，也可以在请求中点名它。Codex 支持输入 `$read-paper`。Skill 指令用英文编写，讲解使用你指定的语言，关键术语附英文对照，缩写在首次出现时给出全称。逐图解读需要能看到原图，文献和作者检索的范围取决于当前会话能访问的资料。
+提出科学问题，上传论文，提供标题、DOI、链接、节选，或直接说出研究者或课题组的名字。在工具中选中 `read-paper`，也可以在请求中点名它。Codex 支持输入 `$read-paper`。Skill 指令用英文编写，讲解使用你指定的语言，关键术语附英文对照，缩写在首次出现时给出全称。逐图解读需要能看到原图，文献和作者检索的范围取决于当前会话能访问的资料。
 
 | 目标 | 示例请求 |
 | --- | --- |
@@ -64,11 +75,11 @@ $skill-installer Install .agents/skills/read-paper from StephM10/read-paper at r
 | 展开一个方向 | `详细讲讲染色质这条研究线。哪些预测得到了独立检验？` |
 | 生成完整档案 | `一次给我完整的研究者档案，每个方向单独画图。` |
 
-## 在不同论文中复习同一个概念
+## 跨领域复习与积累
 
 试着问「我们之前在哪篇论文里遇到过这个方法？带我回忆一下仪器实际测到了什么，这次哪一个假设变了？」旧论文可以提示需要核查的环节。讲解会在用到这个概念的地方简短复习，再根据新论文的证据判断结论。
 
-默认在当前对话里积累笔记。要跨会话复习，可以告诉安装好的 Skill **在 Reading Knowledge 中启用本地概念笔记**，也可以在安装后的 `read-paper` 目录执行一次以下命令。
+默认在当前对话里积累笔记。要跨会话复习，可以告诉安装好的 Skill **在 Reading Knowledge 中启用本地概念笔记**，也可以在任意一个已安装的 Skill 目录执行一次以下命令。五个入口共用同一个本地笔记目录。
 
 ```sh
 python scripts/notes.py init
@@ -78,11 +89,13 @@ python scripts/notes.py init
 
 如果会话允许访问文件，Skill 会按概念名称、[别名](https://obsidian.md/help/aliases)和相同的原理寻找相关笔记，保存值得复用的讲解及来源。发现错误时会保留旧记录，追加带日期的更正，并用新情形检验这次纠错得出的阅读经验。修改共享 Skill 需要单独审阅。随时可以要求「这次只读笔记，不保存」或「这次跳过个人笔记」。无法访问本地文件时，也可以直接提供笔记参与讨论。
 
+概念笔记（concept note）跟踪一个知识点在不同论文里的用法。领域笔记（field note）将这个领域的问题、机制、观测量和适用条件联系起来，例如 `Field - Microrheology`。遇到新证据时，只补充变化和来源。要指定长期侧重，可以说「记住我研究信号处理，适合时优先用它举例」。个人侧重保存在可选的 `Reading focus` 笔记中。每次跨领域类比都要检查新论文的假设。
+
 [跨论文复习指南](.agents/skills/read-paper/references/learning.md)包含从显微成像迁移到系统性能评估的例子。[本地工具](.agents/skills/read-paper/scripts/notes.py)在追加前检查旧版本，若未完成的草稿阻止更新，请先比对草稿和原笔记再处理。
 
 ## 证据能支持多强的结论？
 
-三种模式都会逐项判断证据对论文主张的支持程度。即使测量结果可靠，也可能有多个机制可以解释它。讲解会指出关键比较、证据能支持的最强结论，以及决定判断的测量条件或对照实验。
+所有阅读任务都会判断证据对论文主张的支持程度。即使测量结果可靠，也可能有多个机制可以解释它。讲解会指出关键比较、证据能支持的最强结论，以及决定判断的测量条件或对照实验。
 
 - **概述（overview）**　用短段落和结构图讲清楚每篇论文为何需要这项新工作、新方法怎样起作用、关键比较说明了什么。
 - **精读（close reading）**　沿着测量、推导或模拟过程回到结果的来源，判断证据能区分哪些竞争解释。
@@ -130,6 +143,10 @@ flowchart TD
 默认的**精简版**约两分钟可读完。它梳理跨机构的学术经历，展开一个从问题到方法的推理实例，画出主要方向的树图，并推荐一篇先读的论文和一个见面时可以讨论的问题。后续可点名展开某个方向、追问细节或补充合作关系。
 
 **完整版**一次给出学术经历时间线、研究方向树、各方向分图、关键转折的思路、合作关系、近期工作、讨论问题与阅读路径。代表作的数量由各方向的科学进展决定。
+
+## 维护与验证
+
+在 [read-paper](.agents/skills/read-paper) 中修改共用规则、阅读指南和笔记工具。在[导出脚本](tools/sync_skills.py)中修改各入口的说明。运行 `python tools/sync_skills.py` 同步四个安装包，再执行 `python tools/sync_skills.py --check` 和 `python -m unittest discover -s tests`。检查生成文件并用[试读案例](tests/reading-cases.md)验证行为。安装时无需运行生成脚本。
 
 ## 致谢
 

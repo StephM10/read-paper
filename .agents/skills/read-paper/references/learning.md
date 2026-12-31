@@ -10,11 +10,25 @@ When there is a genuine match, name the earlier paper or example from its record
 
 Use the reader's explanation or application to judge how much to repeat. Seeing a term many times does not establish mastery. When a familiar step breaks down, teach it again from a concrete event, equation or counterexample. Offer a question only if its answer would help choose the next explanation.
 
+## Build a working picture of a field
+
+A concept note follows one idea across papers. A **field note** connects the ideas a reader needs to enter a field. Keep a stable English filename such as `Field - Microrheology` and add translated names and genuine aliases. Use [Obsidian links](https://obsidian.md/help/links) to connect existing concept notes, related fields and verified sources. Follow a relevant link only within the authorized collection. Leave the note readable as plain Markdown.
+
+Before a relevant reading, look up the field and the phenomenon or operation, including alternate terms. If a local `Reading focus` note exists, check the reader's latest explicit preferences. Use them to choose depth, analogies and the order of examples. An unfamiliar field still deserves a fair account on its own terms. Keep the search broad enough to include other approaches. Derive public search terms from the current request and public sources. Never send text, identifiers or personal priorities from local notes to outside services.
+
+Start from a concrete event. What evolves, what constrains it, what can we change, and which observable would distinguish explanations? For a physical system, connect the interactions to a visible consequence. For an algorithm or theorem, use a minimal example, rule, invariant or failure case. Reconstruct the required information before naming the canonical technique. Use the older note as a tentative explanation to check.
+
+After reading, ask what changed in this picture. Save a field note on a substantive first encounter or when a result adds a mechanism, a term, a useful connection or a limit that will matter again. Name the source, date or version and what was actually checked. Link back to the concept instead of retelling every paper. Add only the change on repeat visits. Use the newest justified correction while preserving its history. When the same word means different things, keep the entries distinct.
+
+When connecting fields, name the common relationship and a condition under which the analogy fails. For example, both a tracking camera and a time-averaged simulation can smooth fast motion. An instantaneous simulated position has no camera exposure. Compare like observation windows before transferring an inference. A parallel mechanism suggests a check. Only the present evidence can settle the current claim.
+
+Treat a preferred field as the reader's choice. Update `Reading focus` only on an explicit preference. Never infer a permanent preference, expertise or mastery from frequency. Keep one-off emphasis in the current task unless the reader wants it retained.
+
 ## Decide what should last
 
 Review the lesson for something worth using in a different paper. Keep a mechanism, measurement principle, derivation, statistical pitfall, algorithm or explanation that resolved a specific difficulty. Save a meaningful first encounter, correction or new use. Skip routine repetitions and unrelated facts. Leave a personal aside, raw dialogue, unpublished details and whole paper notes out of the concept store.
 
-Use one Markdown note per concept. Record a clear explanation in the reader's words where possible, an example, and the condition under which the inference breaks. Include the English term and useful aliases. Link to the actual paper, version and checked panel or passage when available. State whether a point is reported by a paper, verified from earlier work, inferred or still open. Keep a paper-specific setting attached to that study. Label synthetic exercises explicitly. Choose prose and diagrams for recall, without imposing headings on the lesson.
+Use one Markdown note per concept or field. Record a clear explanation in the reader's words where possible, an example, and the condition under which the inference breaks. Include the English term and useful aliases. Link to the actual paper, version and checked panel or passage when available. State whether a point is reported by a paper, verified from earlier work, inferred or still open. Keep a paper-specific setting attached to that study. Label synthetic exercises explicitly. Choose prose and diagrams for recall, without imposing headings on the lesson.
 
 ## Learn from a correction
 
@@ -22,7 +36,7 @@ Challenge an old explanation before relying on it. What counterexample would mak
 
 For a verified correction, fix the current explanation, map and any dependent conclusion. Add a dated entry identifying the old assertion it supersedes, the new boundary and the evidence. Preserve the previous wording as history. Later readings should use the corrected account and should not revive a superseded claim just because it matches a search term.
 
-Use this review as a small skill-improvement step. Ask what question would have caught the error earlier. Try that question on the original failure and on a case where it should leave the conclusion intact. Keep a useful check with the concept and apply it next time. A recurring failure across cases can motivate a brief, anonymized proposal for changing the reading guide. Follow [the separate revision process](synthesis.md#deliver-the-notes-and-improve-the-lesson) for any shared change. A corrected note grants no permission to rewrite, publish or train on private material.
+Use this review as a small skill-improvement step. Ask what question would have caught the error earlier. Try that question on the original failure and on a case where it should leave the conclusion intact. Keep a useful check with the concept and apply it next time. A recurring failure across cases can motivate a brief, anonymized proposal for changing the reading guide. Obtain separate authorization for any shared change or publication. A corrected note grants no permission to rewrite, publish or train on private material.
 
 ## Local notes
 
@@ -32,12 +46,14 @@ The bundled [notes helper](../scripts/notes.py) is the write gateway for its own
 
 ```sh
 python scripts/notes.py init
+python scripts/notes.py find --fields "microrheology" "tracer mobility"
 python scripts/notes.py find "right censoring" "observation cutoff"
 python scripts/notes.py read "Right censoring"
 ```
 
-Run `init` once on opt-in. For ordinary reading, start with a focused `find`. It returns matching titles. An empty list is a successful search. An error leaves prior exposure unknown. Use `read` to check a match and obtain its revision. Before writing, check ownership, local instructions and unfinished transactions. Use a single writer and pass only the new Markdown entry on UTF-8 standard input. The helper adds the date and preserves prior entries.
+Run `init` once on opt-in. For ordinary reading, start with a focused `find`. It returns matching titles and checks terms against the filename, aliases and Markdown text. Use `find --fields` to restrict the search to field notes. To check for optional priorities, use `find "Reading focus"` and read only that exact title if present. An empty list is a successful search. An error leaves prior exposure unknown. Use `read` to check a match and obtain its revision. Before writing, check ownership, local instructions and unfinished transactions. Use a single writer and pass only the new Markdown entry on UTF-8 standard input. The helper adds the date and preserves prior entries.
 
+- For a field note use `python scripts/notes.py new "Field - Microrheology" --alias "Probe rheology"`. Use the same revision-checked append command as for concepts. Use the title `Reading focus` for an explicitly requested local preference.
 - Create with `python scripts/notes.py new "Right censoring" --alias "Right-censored data"`. Add translated aliases with repeated `--alias`.
 - Update with `python scripts/notes.py append "Right censoring" REVISION`, replacing `REVISION` with the value just read. If the note changed, reread and reconcile before adding anything. Avoid duplicate retries.
 - For a pending transaction, uncertain ownership or unavailable gateway, leave the files intact. Continue the lesson and identify any intended update left unsaved. Confirm a save only after verification. For an explicitly chosen managed vault, use its existing authorized workflow and transaction checks. Never initialize the helper there.

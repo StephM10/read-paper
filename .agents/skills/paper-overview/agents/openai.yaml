@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Overview"
+  short_description: "Explain each paper's motivation, result and evidence in a map"
+  default_prompt: "Use $paper-overview to explain the shared idea, then give me a short note and a separate argument map for each paper."

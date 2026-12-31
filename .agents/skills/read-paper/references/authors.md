@@ -2,6 +2,8 @@
 
 Start with a researcher, a lab or the corresponding author of a seed paper. For a profile request, give the **brief profile by default**. Go directly to the **full profile** when the reader requests comprehensive coverage. A specific question about a paper, person or relationship gets a direct answer. Do not ask the reader to pick a format.
 
+Use [discovery](discovery.md) for missing papers and [overview](overview.md) to orient each branch. Use [close reading](close-reading.md) at consequential turns, then preserve the relevant [evidence and argument](artifacts.md) in the profile. Reuse existing readings where available. These are internal choices guided by the question. Keep the requested profile as the deliverable.
+
 ## Scientific thinking in both profiles
 
 Use the researcher's reasoning to explain why a method or paper was worth pursuing. Reconstruct it from the problem as it stood then, the researcher's earlier work and the tools available. Identify the difficulty and the physical intuition or working assumption that makes a particular quantity, comparison or simplification useful. Explain what it would let the researcher distinguish. Then introduce the method and the paper that put it to work. Show what the result settled, what limited the inference and, where supported, how it motivated the next question.

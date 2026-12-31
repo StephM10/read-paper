@@ -6,6 +6,8 @@ Assume the reader has read only the abstract and perhaps part of the Introductio
 
 For a direct overview, deliver each entry below. When another task uses this guide to understand a paper, reuse its reasoning and evidence links at the requested scale.
 
+Begin with the scientific question or paper the reader actually supplied. If a shortlist is available, verify the primary sources behind it. A selection rationale cannot establish the paper's result. Move to a specific passage, figure or derivation when the verdict turns on it. If that requires sustained work, say which step deserves a close reading and why.
+
 Before drafting, ask what the reader would have to look up to follow the argument. Include inherited models, methods and observables even when all the authors take them for granted. Expanding an acronym alone leaves the mechanism unexplained.
 
 When several papers rely on the same idea, open that group with the common question and **one short teaching paragraph or annotated sketch**. For a prerequisite unique to one paper, teach it in that entry at first use. Compress what the reader has already explained. Skip a separate opening for unrelated papers.
@@ -76,10 +78,10 @@ Start from the abstract and relevant introduction. When accessible within scope,
 
 With an abstract alone, attribute the reported finding and identify one decisive check. Label any added physical intuition as inference. The stated readout may already rule out a claim, but unseen analyses and unmentioned controls remain unassessed. Never fill a gap in the paper's method from its name.
 
-With only a title, try to locate the paper. If it stays inaccessible, map the stated topic to the missing evidence and leave the judgment open. For a spoiler-free request, keep the opening to prior knowledge and complete [research design](introduction.md) before returning to the paper's results.
+With only a title, try to locate the paper. If it stays inaccessible, map the stated topic to the missing evidence and leave the judgment open. For a spoiler-free request, keep the opening to prior knowledge. Let the reader design a test before revealing the authors' route.
 
 ## Across papers
 
 After the individual entries, write one synthesis paragraph. Identify the shared question when there is one. Show what each paper inherited and which new question it could address. Ask what removing a paper would change in our understanding. Trace a shared dataset, a distinct regime or a conflicting result when it changes that answer. Separate independent confirmation from a new use of the same observations. Compare results where the scales, observables and populations allow it. Recommend one high-value follow-up check when justified. An optional cross-paper diagram supplements the individual maps. For a single paper, stop after its own entry.
 
-When asked for paired maps, use [synthesis](synthesis.md). Keep the first-principles design and the paper's reported route distinguishable even at overview depth.
+If asked for paired maps, first sketch the test justified by the prior problem and state what outcome would change that proposal. Then show the published comparison and result at the same decision point. Preserve the distinction when condensing either map.

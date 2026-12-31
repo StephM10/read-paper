@@ -1,6 +1,6 @@
 ---
 name: read-paper
-description: Teach and discuss scientific papers in the reader's language. Use for paper overviews with per-paper argument maps, guided close reading of theory, simulations or experiments, first-principles research design, figure-by-figure interpretation, brief or full profiles of researchers and labs, and revisiting or correcting concepts from previous readings.
+description: Coordinate scientific reading when a reader supplies a paper without a mode, switches between tasks, revisits personal learning, or asks for a researcher or lab profile. Supports discovery, overview, close reading and connected notes or maps.
 license: LicenseRef-MITNC-1.0
 ---
 
@@ -20,13 +20,13 @@ Default to a fenced `mermaid` block starting with `flowchart TD` for every map, 
 
 ## Choose the task
 
-- **Overview or a batch of papers.** Read [Overview](references/overview.md). Teach any essential shared model or method before the papers that rely on it. Give each paper a short paragraph and a compact argument map. The map itself should make clear what prompted the central question and how the evidence answers it. Together the paragraph and map explain the full argument. Use this mode for a paper supplied without further direction.
-- **Guided close reading or research design.** Begin with [Motivation and research design](references/introduction.md). Reconstruct a design from the problem, known constraints and first principles. Knowing the paper is fine. Its eventual choices and successes have no evidential weight in this exercise.
-- **Methods, derivations or figures.** Read [Methods and results](references/evidence.md). Follow the type of reasoning used in each claim. Start at the requested step when the reader points to a specific difficulty.
-- **Discussion, paired maps, critical appraisal, follow-up ideas or final notes.** Read [Discussion and synthesis](references/synthesis.md). Finish each full reading by testing the assumption that matters most and comparing the two research routes. Explore a reproduction or the subsequent literature when it helps answer the reader’s question.
-- **Corresponding authors, researchers or labs.** Read [Researcher and lab profiles](references/authors.md). Default to the brief profile. Deliver a requested full profile in one pass. For follow-ups, answer the specific question or expand only the requested part.
+- **Find papers for a question or trace related work.** Use [Literature discovery](references/discovery.md). Deliver a verified reading path with roles, unresolved leads and coverage. A question can be enough to begin.
+- **Survey supplied papers.** Use [Paper overview](references/overview.md), the default for a paper without further direction. Teach the shared foundation and give each paper a short paragraph and its own argument map.
+- **Understand a difficult step, design a study or work through a paper.** Use [Close reading](references/close-reading.md) to enter at the right point. Follow the reader's choice of guided, targeted or one-pass study.
+- **Produce, revise or reuse notes, evidence and diagrams.** Use [Paper reading artifacts](references/artifacts.md). Work from the available reading, verify the links that carry the conclusion and preserve open questions.
+- **Corresponding authors, researchers or labs.** Use [Researcher and lab profiles](references/authors.md). Default to a brief profile. Deliver a requested full profile in one pass.
 
-For a full close reading, work through research design, evidence, then synthesis. In a guided session, teach one coherent step at a time. Let the reader try a consequential decision or ask for a demonstration. If asked to finish in one pass, demonstrate each decision and deliver the complete notes without waiting for replies. Respect requests to start at the results, avoid spoilers, skip a section or focus on one question.
+These are independent choices. Answer the immediate question first. If several operations are useful, carry the same evidence between them. A search may lead straight to a disputed equation. A new control may call only for a correction to an existing map. Never force the reader through all four steps or ask them to name the operation.
 
 ## Read once, teach for the task
 
