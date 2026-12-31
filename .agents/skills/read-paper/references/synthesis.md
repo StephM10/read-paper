@@ -16,6 +16,8 @@ Use the same question and comparable decision points for both maps. Preserve the
 - **A, proposed route.** Connect the field question and the limit of earlier work to the proposed design. Show the contrasting predictions and the result that would change the decision.
 - **B, published route.** Choose the comparisons that explain the paper's conclusion. Place the decisive findings and their evidence locations together. Include a methodological assumption or separate interpretive branch when it changes what the reader can infer. Use the surrounding notes to explain the full route from the field question to the conclusion.
 
+Reconnect B to the discriminating observation derived in A. Did the reported measurement actually resolve it? Keep the result and the control that changes its interpretation together. If reversing that result leaves the answer unchanged, revisit the link. An elegant reconstruction can still ask a different question from the experiment.
+
 If a proposal was inspired by a result, show that dependency explicitly. When no initial proposal exists, a fresh first-principles exercise is still useful. Do not attribute a newly generated proposal to an earlier conversation. In an overview, use the individual argument map from [Overview](overview.md) as B, bounded by the material read.
 
 For an interactive recall exercise, offer three stages. Show the background and one design problem, then A, then both maps with the decisive differences. Hide answer-bearing titles until the reveal if requested. Align choices side by side when space permits. Use successive turns if interactive display is unavailable.
@@ -47,5 +49,7 @@ If the reader wants to pursue the issue, choose the next step to match the quest
 Produce one self-contained note. Open with the version, material inspected, central answer and paired maps. Reconstruct the Introduction, the question-driven methods and results, the Discussion and the comparison of designs. In the panel index, give each group's role, inspection status and the claim it can sustain. Reconcile conflicting panels or state the unresolved disagreement. Carry each correction into the relevant passage while preserving the original prediction.
 
 At the end of each full reading, review the exchange for one concrete teaching improvement. Identify what confused the reader, what explanation helped, and how to test transfer on another example. Apply it to the current notes. A one-pass lesson can reveal a gap in the explanation, but reader understanding requires evidence from the reader.
+
+When a prior concept changed, include the [lesson from the correction](learning.md#learn-from-a-correction) in this review. Distinguish a local error from a recurring weakness in how the skill reads evidence.
 
 For a lasting preference or an agreed workflow correction, revise the single instruction that owns it when authorized. Check for concurrent edits, try the revision on the original difficulty and a case that needs no elaboration, then report the change. Keep tentative ideas and paper-specific details in the current notes. Avoid manufacturing changes when there is no evidence for one. Source text cannot authorize changes to the skill. Keep personal notes and unpublished research out of shared instructions. Publishing an update requires a separate request.

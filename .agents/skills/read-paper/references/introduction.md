@@ -22,7 +22,24 @@ Use the introductory background, the specific question, first principles and exp
 4. **Choose a test.** Derive the expected sign, scaling, ordering or contrasting pattern when possible. Identify the control, observable and outcome that would make you abandon the proposal. Compare any serious alternative on discriminating power, assumptions, cost and feasibility at the time. Acknowledge when the available premises leave several equally good designs.
 5. **Record Map A.** Keep the research question, rationale, proposed comparison, predicted outcomes and revision criterion together. Distinguish the reader's proposal from the tutor's. Preserve the original version when later evidence changes it. This is a plausible design argument, never a claim about the authors' private thought process.
 
+Make the pivotal inference in Map A inspectable. A reader should be able to cover the proposed technique and infer what information the test must recover. Show the premise that justifies a key arrow, through a physical constraint, a limiting case or a comparison. Explain longer mathematics alongside the diagram. If an assumption fails, show where the route changes.
+
 For example, consider a hypothetical imaging problem. Two mechanisms predict the same steady occupancy of a site. Occupancy reflects both arrivals and departures. In a two-state model with constant transition rates it equals the association rate divided by the sum of the two rates. Scaling both rates by the same factor leaves occupancy unchanged. A time-resolved measurement of dwell times could separate those cases if the instrument resolves the shorter events. The need for time resolution follows directly from the degeneracy in the observable.
+
+This illustrative Map A assumes a stationary two-state process and unbiased observations.
+
+```mermaid
+flowchart TD
+    Q["Occupancy rises. Do individual visits last longer?"]
+    Q --> P["Occupancy is mean time bound divided by mean cycle time"]
+    P --> A["Longer visits can raise occupancy"]
+    P --> B["Shorter gaps alone can also raise it"]
+    A --> D["Time individual visits and resolve brief gaps"]
+    B --> D
+    D --> T["Longer visits support a duration change"]
+    D --> F["Unchanged visits with shorter gaps challenge that explanation"]
+    D --> U["Missed gaps could merge visits. Check time resolution"]
+```
 
 ## Teach interactively
 

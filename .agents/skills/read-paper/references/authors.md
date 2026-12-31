@@ -10,7 +10,7 @@ Check the reconstruction by hiding the paper title, method name and eventual res
 
 ## Brief profile · default
 
-Aim for a two-minute read. Check institutional records for the career sketch and primary papers for the science. Keep the research tree broad and develop one example of the reasoning in depth.
+Aim for a two-minute read. Check institutional records for the career sketch and primary papers for the science. Keep the research tree broad and develop one example of the reasoning in depth. Reuse the decisive result and its limit from the paper's argument map. Show how it changed the group's next question when the sources support that link.
 
 - **Career sketch.** In a few lines, place formative training, early research posts, independent work and the current appointment in time. Select key institutions and roles, with dates or periods and the question or tool associated with each pivotal stage. Mention a mentor when the connection illuminates the work. For a lab, focus on its founding and major phases.
 - **Scientific thinking.** In one short paragraph, use the shared approach above to motivate a representative method and paper. Prefer an example relevant to the seed paper or the reader's interest. When useful, connect a second work through the question the first left open.

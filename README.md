@@ -8,12 +8,15 @@ Read Paper is an [Agent Skill](https://agentskills.io/specification) for reading
 
 ## Install
 
+This page tracks the **dev/reading-v2** branch. For the stable version, see [main](https://github.com/StephM10/read-paper/tree/main). The reading modes work without Python. Optional local concept notes use Python 3.9+.
+
 ### With the [Skills CLI](https://github.com/vercel-labs/skills)
 
-Run this command from the project root with Node.js 22.20 or later. Replace `codex` with the `-a` value for your tool. Use `-p` for this project or replace it with `-g` for all your projects.
+For a fresh install, run these commands from the project root with Git and Node.js 22.20 or later. If you already have a checkout of this branch, use its path in the second command. Replace `codex` with the `-a` value for your tool. Use `-p` for this project or replace it with `-g` for all your projects.
 
 ```sh
-npx skills@1.13.0 add StephM10/read-paper --skill read-paper -a codex -p --copy
+git clone --branch dev/reading-v2 --single-branch --depth 1 https://github.com/StephM10/read-paper.git read-paper-dev
+npx skills@1.13.0 add ./read-paper-dev --skill read-paper -a codex -p --copy
 ```
 
 All tools in the table share `.agents/skills/read-paper/` at the project level. One copy serves every tool that reads this directory. The last column shows where the CLI installs personal skills with `-g`.
@@ -33,13 +36,13 @@ All tools in the table share `.agents/skills/read-paper/` at the project level. 
 
 ### Without Node.js
 
-[Download the ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/main.zip) and extract it. Copy the entire [read-paper folder](.agents/skills/read-paper) into your project's `.agents/skills/` or a personal directory above. If `.agents` is hidden, enable hidden files in your file manager. Keep `SKILL.md`, `references/`, `agents/` and `LICENSE` together.
+[Download the ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) and extract it. Copy the entire [read-paper folder](.agents/skills/read-paper) into your project's `.agents/skills/` or a personal directory above. If `.agents` is hidden, enable hidden files in your file manager. Keep `SKILL.md`, `references/`, `agents/`, `scripts/` and `LICENSE` together.
 
 - **[Cline](https://docs.cline.bot/customization/skills)** uses `.cline/skills/` for the project or `~/.cline/skills/` for personal use. For a project installation, the resulting file is `.cline/skills/read-paper/SKILL.md`.
 - **Codex** also accepts this request in chat.
 
 ```text
-$skill-installer Install https://github.com/StephM10/read-paper/tree/main/.agents/skills/read-paper
+$skill-installer Install .agents/skills/read-paper from StephM10/read-paper at ref dev/reading-v2.
 ```
 
 Claude Code is outside the supported installation targets. For a chat without skill discovery, paste the [standalone prompt](System_Prompt.txt) and attach the paper. It covers the three modes in a shorter form.
@@ -60,6 +63,22 @@ Attach a paper, provide a title, DOI, URL or excerpt, or name a researcher or la
 | Get a brief profile | `Introduce the corresponding author's lab before I meet them.` |
 | Expand a branch | `Show me the chromatin branch in more detail. Which predictions were tested independently?` |
 | Get a full profile | `Give me the full researcher profile in one pass, including a map for each direction.` |
+
+## Remember a concept across papers
+
+Try *We used this method before. Remind me what the instrument actually measures and which assumption changes here.* An earlier paper can suggest a check. Each new result still needs its own evidence. The skill presents the connection where it helps the explanation.
+
+By default, notes stay in the conversation. To enable local learning, ask the installed skill to **enable local concept notes in Reading Knowledge**. Alternatively, run the following once from the installed `read-paper` folder.
+
+```sh
+python scripts/notes.py init
+```
+
+This initializes a dedicated folder at `~/Reading Knowledge` under your home directory. Open it as an Obsidian vault or browse the Markdown files directly. Use an empty folder on first setup. Keep it outside repositories and sync services if you want local-only storage. The helper works locally. Excerpts used in a lesson enter the active agent's context.
+
+With file access, the skill looks up relevant concepts by name, [alias](https://obsidian.md/help/aliases) or underlying idea. It saves useful explanations and sources, appends dated corrections and tests the lesson of a correction against a new case. It leaves shared skill changes for separate review. Ask *Use my notes without saving* or *Skip personal notes for this reading* at any time. A chat without file access can still use notes you provide.
+
+See [Learning across papers](.agents/skills/read-paper/references/learning.md) for an example across microscopy and system performance. The [local helper](.agents/skills/read-paper/scripts/notes.py) checks the previous revision before adding an entry. If a pending draft blocks an update, compare it with the note before resolving it.
 
 ## How strong is the evidence?
 

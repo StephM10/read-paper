@@ -8,12 +8,15 @@ Read Paper 是一套陪你读科研论文的 [Agent Skill](https://agentskills.i
 
 ## 安装
 
+本页对应 **dev/reading-v2** 开发分支。稳定版见 [main](https://github.com/StephM10/read-paper/tree/main)。常规阅读无需 Python，可选的本地概念笔记功能需要 Python 3.9 或更高版本。
+
 ### 使用 [Skills CLI](https://github.com/vercel-labs/skills)
 
-在项目根目录执行以下命令，需要 Node.js 22.20 或更高版本。将 `codex` 换成表中对应工具的 `-a` 参数值。保留 `-p` 只为当前项目安装，改成 `-g` 则为当前用户的所有项目安装。
+首次安装时在项目根目录执行以下命令，需要 Git 和 Node.js 22.20 或更高版本。若已有这条分支的本地副本，可直接在第二条命令中使用它的路径。将 `codex` 换成表中对应工具的 `-a` 参数值。保留 `-p` 只为当前项目安装，改成 `-g` 则为当前用户的所有项目安装。
 
 ```sh
-npx skills@1.13.0 add StephM10/read-paper --skill read-paper -a codex -p --copy
+git clone --branch dev/reading-v2 --single-branch --depth 1 https://github.com/StephM10/read-paper.git read-paper-dev
+npx skills@1.13.0 add ./read-paper-dev --skill read-paper -a codex -p --copy
 ```
 
 下表中的工具共用项目目录 `.agents/skills/read-paper/`。同一个项目只需安装一次，读取该目录的工具都能发现这份 Skill。最后一列是使用 `-g` 时 CLI 写入的个人目录。
@@ -33,18 +36,18 @@ npx skills@1.13.0 add StephM10/read-paper --skill read-paper -a codex -p --copy
 
 ### 无需 Node.js 的安装方式
 
-[下载 ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/main.zip) 并解压。将整个 [read-paper 文件夹](.agents/skills/read-paper) 复制到项目的 `.agents/skills/` 或上表中的个人目录。若看不到 `.agents`，请开启隐藏文件显示。保留文件夹中的 `SKILL.md`、`references/`、`agents/` 和 `LICENSE`。
+[下载 ZIP](https://github.com/StephM10/read-paper/archive/refs/heads/dev/reading-v2.zip) 并解压。将整个 [read-paper 文件夹](.agents/skills/read-paper) 复制到项目的 `.agents/skills/` 或上表中的个人目录。若看不到 `.agents`，请开启隐藏文件显示。保留文件夹中的 `SKILL.md`、`references/`、`agents/`、`scripts/` 和 `LICENSE`。
 
 - **[Cline](https://docs.cline.bot/customization/skills)** 的项目目录为 `.cline/skills/`，个人目录为 `~/.cline/skills/`。将文件夹复制到其中一个目录下，项目安装后的入口应为 `.cline/skills/read-paper/SKILL.md`。
 - **Codex** 也可以直接在对话中执行以下安装请求。
 
 ```text
-$skill-installer Install https://github.com/StephM10/read-paper/tree/main/.agents/skills/read-paper
+$skill-installer Install .agents/skills/read-paper from StephM10/read-paper at ref dev/reading-v2.
 ```
 
 本项目不提供 Claude Code 的安装支持。若聊天工具无法加载 Skill，可粘贴[独立提示词](System_Prompt.txt)并附上论文，使用三种模式的精简流程。
 
-**验证安装**　在项目中开启新会话，输入 `用 read-paper 说明概述和精读分别会给出什么。`若工具找不到 Skill，请检查所选的安装目录下是否直接包含 `read-paper/SKILL.md`。
+**验证安装**　在项目中开启新会话，输入 `用 read-paper 说明概述和精读分别会给出什么。` 若工具找不到 Skill，请检查所选的安装目录下是否直接包含 `read-paper/SKILL.md`。
 
 ## 试一试
 
@@ -60,6 +63,22 @@ $skill-installer Install https://github.com/StephM10/read-paper/tree/main/.agent
 | 快速认识一个组 | `我快要见这篇论文的通讯作者了，帮我了解一下这个组。` |
 | 展开一个方向 | `详细讲讲染色质这条研究线。哪些预测得到了独立检验？` |
 | 生成完整档案 | `一次给我完整的研究者档案，每个方向单独画图。` |
+
+## 在不同论文中复习同一个概念
+
+试着问「我们之前在哪篇论文里遇到过这个方法？带我回忆一下仪器实际测到了什么，这次哪一个假设变了？」旧论文可以提示需要核查的环节。讲解会在用到这个概念的地方简短复习，再根据新论文的证据判断结论。
+
+默认在当前对话里积累笔记。要跨会话复习，可以告诉安装好的 Skill **在 Reading Knowledge 中启用本地概念笔记**，也可以在安装后的 `read-paper` 目录执行一次以下命令。
+
+```sh
+python scripts/notes.py init
+```
+
+工具会在用户主目录下初始化 `~/Reading Knowledge`。首次启用时使用空目录。可以把它作为 Obsidian 仓库打开，也可以直接阅读 Markdown 文件。如需仅在本机存储，请将该目录放在 Git 仓库和同步服务之外。工具在本地处理笔记，讲解时引用的片段会进入当前模型的上下文。
+
+如果会话允许访问文件，Skill 会按概念名称、[别名](https://obsidian.md/help/aliases)和相同的原理寻找相关笔记，保存值得复用的讲解及来源。发现错误时会保留旧记录，追加带日期的更正，并用新情形检验这次纠错得出的阅读经验。修改共享 Skill 需要单独审阅。随时可以要求「这次只读笔记，不保存」或「这次跳过个人笔记」。无法访问本地文件时，也可以直接提供笔记参与讨论。
+
+[跨论文复习指南](.agents/skills/read-paper/references/learning.md)包含从显微成像迁移到系统性能评估的例子。[本地工具](.agents/skills/read-paper/scripts/notes.py)在追加前检查旧版本，若未完成的草稿阻止更新，请先比对草稿和原笔记再处理。
 
 ## 证据能支持多强的结论？
 

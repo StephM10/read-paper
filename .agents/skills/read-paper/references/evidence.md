@@ -40,13 +40,23 @@ Teach an unfamiliar technique at first use. Trace one sample through the actual 
 
 When the paper abbreviates a method, consult its supplement, the protocol it says it used and the original methods paper as needed. Distinguish the technique's general principle, the settings reported for this study and assumptions introduced to fill an explanatory gap. Leave missing numerical settings unknown and identify what cannot be resolved without them.
 
-Work through the most consequential link between the readout and the claim. Use the checks that can actually change the answer.
+Work through the most consequential link between the readout and the claim. Predict what the error does to an individual measurement, then to the plotted statistic, then to the difference between groups. Identify the conditions that give the effect its sign. Distinguish extra scatter from a systematic shift. Estimate whether the shift could explain the effect size when the inputs permit. When competing effects have opposite signs, leave the net direction open until the data resolve it. Name the parameter, reanalysis or control that would decide. Update the judgment if the authors already performed it.
+
+For example, suppose a tracking experiment calls two objects in contact whenever their measured distance falls below a threshold. Write each sampled contact as 1, each separation as 0, and count consecutive ones. In the synthetic trace `001111100`, misclassifying one frame gives `001101100`. One five-frame visit becomes two visits averaging two frames. A missed separation produces the opposite error, turning two short visits into one long visit. This shows why a method name alone cannot give the sign of the bias. To explain a group difference, check whether sampling or event detection affected the groups differently. Independent high-rate annotations and a comparison after downsampling the same traces could test this possibility.
+
+Use only the checks that can change the answer.
 
 - **Measurement reliability.** Compare the effect with uncertainty, calibration error, temporal and spatial resolution or the detection threshold in the same units where possible. Check the independent sampling unit, replication and error bars. Ask whether selection, normalization or signal processing could change the sign or magnitude. Distinguish documented bias from a possible confound.
 - **What the readout identifies.** Even an exact measurement may fit multiple mechanisms. Give the strongest specific alternative, explain how it generates this readout and identify the control that tests it. For interventions, check what else changed, timing, specificity and whether a rescue or independent perturbation separates the explanations. Cross-sectional differences alone leave within-object time order unresolved.
 - **Negative results.** Check the observation window, sensitivity and positive controls. State what sizes and durations of effect could have been detected. If the paper does not provide that bound, limit the conclusion to what the assay detected under the reported conditions.
 
 End the explanation at the level the evidence earns. For example, in a hypothetical experiment, two fixed-cell images per condition could illustrate where a signal occurs. Quantification across independent samples could support a population difference. Inferring that individual objects moved between the two locations would require evidence linking their positions over time.
+
+## Computational experiments
+
+Trace one example, request or run through the evaluation. Which population entered the result, which cases were excluded, and which metric estimates the quantity in the claim? Ask what would allow the reported gain with no improvement at the intended task.
+
+For a systems benchmark, follow the workload through the timing boundary and failure policy. An average or percentile over successful requests can improve when the slowest requests time out. Check completion rates and comparable loads before attributing a change to the implementation. For a learned model, follow an independent unit through splitting, preprocessing, model selection and final evaluation. Repeated items from the same source can make a new split a weak test of transfer. Check the baseline's information and resource budget where it matters. Credit a clean held-out result for the population it actually tests.
 
 ## Simulation · Separate model predictions from numerical and observational effects
 

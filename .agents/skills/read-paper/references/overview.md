@@ -4,6 +4,8 @@ Assume the reader has read only the abstract and perhaps part of the Introductio
 
 ## Teach the foundation before using it
 
+For a direct overview, deliver each entry below. When another task uses this guide to understand a paper, reuse its reasoning and evidence links at the requested scale.
+
 Before drafting, ask what the reader would have to look up to follow the argument. Include inherited models, methods and observables even when all the authors take them for granted. Expanding an acronym alone leaves the mechanism unexplained.
 
 When several papers rely on the same idea, open that group with the common question and **one short teaching paragraph or annotated sketch**. For a prerequisite unique to one paper, teach it in that entry at first use. Compress what the reader has already explained. Skip a separate opening for unrelated papers.
@@ -24,6 +26,8 @@ Check completeness across the whole entry. Cover the motivation, new idea and ph
 ## Build the map around the scientific question
 
 Open the map with the observation, tension or gap in earlier work that motivated this paper and the specific question it raises. A single question can convey both. Even when several papers share a background explanation, keep each paper's own motivation visible in its map.
+
+Make the critical step of the first-principles reconstruction visible in this same map. For example, show what an old measurement cannot distinguish and which new observable would separate the alternatives. Use the distinction available at the time. Label your proposed test as hypothetical and keep it separate from what the authors actually did. If the paper reports a surprising pattern, show the expectation it challenged.
 
 Choose the evidence that answers that question. Show the idea behind a comparison when the reader needs it to see why the test matters. Group findings by what they resolve. Panel numbers locate the evidence and need not determine the order. Close with a direct answer at the level the evidence supports. Keep the layout flexible and leave secondary details in the prose.
 
@@ -59,7 +63,7 @@ Can one drag estimate predict a trapped bead's relaxation time at higher trap st
 ```mermaid
 flowchart TD
     Q["Fitting one stiffness leaves the others untested.<br/>Can the same drag predict relaxation in stiffer traps?"]
-    Q --> A["Fit drag at k using 12 ms (Fig. 1a)<br/>Keep drag fixed as stiffness increases"]
+    Q --> A["Fit drag at k using 12 ms (Fig. 1a)<br/>At fixed drag, doubling stiffness halves relaxation time"]
     A --> B["2k · 6 ms predicted, 6 ms measured (Fig. 1b)"]
     A --> C["4k · 3 ms predicted, 5 ms measured (Fig. 1c)"]
     B --> D["Both relax faster as predicted.<br/>Only the time at 2k matches at the reported precision."]
@@ -68,7 +72,7 @@ flowchart TD
 
 ## Work within the available evidence
 
-Start from the abstract and relevant introduction. When accessible within scope, check the schematic or passage that explains the idea, the decisive result and the method or control most likely to change the verdict. Cite the specific panel, table or passage inspected. For experiments, check the assumption linking the measured signal to the claimed effect. Reserve a full derivation or panel walkthrough for close reading.
+Start from the abstract and relevant introduction. When accessible within scope, check the schematic or passage that explains the idea, the decisive result and the method or control most likely to change the verdict. Cite the specific panel, table or passage inspected. If the verdict hinges on a named technique, [trace the measurement](evidence.md#experiment--reconstruct-a-measurement) far enough to explain how its main limitation affects this comparison. For a performance claim, [check what entered the metric](evidence.md#computational-experiments). Reserve a full derivation or panel walkthrough for close reading.
 
 With an abstract alone, attribute the reported finding and identify one decisive check. Label any added physical intuition as inference. The stated readout may already rule out a claim, but unseen analyses and unmentioned controls remain unassessed. Never fill a gap in the paper's method from its name.
 
@@ -76,6 +80,6 @@ With only a title, try to locate the paper. If it stays inaccessible, map the st
 
 ## Across papers
 
-After the individual entries, write one synthesis paragraph. Identify the shared question when there is one. Show what each paper inherited and which new question it could address. Identify points of agreement or disagreement where the scales, observables and populations allow comparison. Recommend one high-value follow-up check when justified. An optional cross-paper diagram supplements the individual maps. For a single paper, stop after its own entry.
+After the individual entries, write one synthesis paragraph. Identify the shared question when there is one. Show what each paper inherited and which new question it could address. Ask what removing a paper would change in our understanding. Trace a shared dataset, a distinct regime or a conflicting result when it changes that answer. Separate independent confirmation from a new use of the same observations. Compare results where the scales, observables and populations allow it. Recommend one high-value follow-up check when justified. An optional cross-paper diagram supplements the individual maps. For a single paper, stop after its own entry.
 
 When asked for paired maps, use [synthesis](synthesis.md). Keep the first-principles design and the paper's reported route distinguishable even at overview depth.
